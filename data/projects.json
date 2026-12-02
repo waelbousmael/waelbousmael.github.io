@@ -171,6 +171,7 @@
       "location": { "ar": "أبحر، جدة", "en": "Obhur, Jeddah", "de": "Obhur, Jeddah, Saudi-Arabien" },
       "status": { "ar": "قيد التصميم", "en": "In design", "de": "In Planung" },
       "leadWithThesis": true,
+      "studioDesign": true,
       "excerpt": {
         "ar": "تصميم فيلا عائلية في أبحر بجدة. تمنح الشرائح الأفقية البيت خصوصية من جهة الشارع، وتطل صالة المعيشة بارتفاع طابقين على فناء مزروع.",
         "en": "Design for a family villa in Obhur, Jeddah. Screens give the ground floor privacy from the street, and a double-height living room opens onto a planted courtyard.",

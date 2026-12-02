@@ -68,7 +68,7 @@ function img(image, lang, { eager = false, sizes = IMAGE_SIZES.full, className =
 
 /* ───────────────────────── document shell ───────────────────────── */
 
-function head({ lang, title, desc, logicalPath, ogMedia = site.ogImageMedia, ogType = 'website', jsonld = [], isHome = false, noindex = false }) {
+function head({ lang, title, desc, logicalPath, ogMedia = site.ogImageMedia, ogType = 'website', jsonld = [], mainEntity, isHome = false, noindex = false }) {
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
   const ogLocale = OG_LOCALES[lang];
   const alternates = routes.get(logicalPath);
@@ -82,6 +82,7 @@ function head({ lang, title, desc, logicalPath, ogMedia = site.ogImageMedia, ogT
     name: title, description: desc, inLanguage: lang,
     isPartOf: { '@id': `${site.domain}/#website` },
     about: { '@id': `${site.domain}/#organization` },
+    mainEntity,
     primaryImageOfPage: { '@type': 'ImageObject', url: image,
       width: ogMedia.w, height: ogMedia.h, caption: imageAlt }
   };
@@ -602,6 +603,7 @@ ${footer(lang)}
 
 function renderProject(p, lang) {
   const pr = site.project;
+  const projectPath = `/work/${p.slug}/`;
   const available = projectsFor(lang);
   const idx = available.indexOf(p);
   const next = available[(idx + 1) % available.length];
@@ -612,6 +614,16 @@ function renderProject(p, lang) {
   const headerMeta = p.leadWithThesis
     ? [t(p.location, lang), t(p.status, lang)]
     : [t(p.category, lang), t(p.location, lang), p.year];
+  const design = p.studioDesign ? {
+    '@type': 'CreativeWork',
+    '@id': `${absUrl('en', projectPath)}#design`,
+    name: t(p.title, lang),
+    creator: { '@id': `${site.domain}/#organization` },
+    contentLocation: { '@type': 'Place', name: t(p.location, lang) },
+    creativeWorkStatus: t(p.status, lang)
+  } : null;
+  const credit = design ? `
+        <p class="note">${esc(t(pr.designBy, lang))} <a class="text-link" href="${langPath(lang, '/about/')}" dir="ltr">${esc(site.brand)}</a></p>` : '';
   const gallery = p.gallery.map((g) => {
     const layoutClass = g.layout === 'half' ? 'g-half' : (g.w >= g.h ? 'g-wide' : 'g-tall');
     return `<figure class="${layoutClass}" data-reveal>${img(g, lang, { sizes: layoutClass === 'g-half' ? '(max-width: 860px) 100vw, (min-width: 1400px) calc(50vw - 28px), 48vw' : '100vw' })}${g.caption ? `
@@ -641,13 +653,14 @@ function renderProject(p, lang) {
     lang,
     title: metaTitle,
     desc: t(p.excerpt, lang),
-    logicalPath: `/work/${p.slug}/`,
+    logicalPath: projectPath,
     ogMedia: p.cover,
+    mainEntity: design ? { '@id': design['@id'] } : undefined,
     jsonld: [breadcrumb(lang, [
       [ui('homeLabel', lang), '/'],
       [t(site.nav.work, lang), '/work/'],
-      [t(p.title, lang), `/work/${p.slug}/`]
-    ])]
+      [t(p.title, lang), projectPath]
+    ]), ...(design ? [design] : [])]
   })}
 <body data-page="project">
 ${header(lang, 'work')}
@@ -657,7 +670,7 @@ ${header(lang, 'work')}
       <div class="wrap">
         <p class="crumb"><a href="${langPath(lang, '/work/')}">${arrow(lang) === '→' ? '←' : '→'} ${esc(t(pr.backToWork, lang))}</a></p>
         <h1 class="display-xl">${esc(t(p.title, lang))}</h1>
-        <p class="card-meta">${esc(headerMeta.join(' · '))}${p.placeholder && !p.leadWithThesis ? ` <span class="tag">${esc(t(p.status, lang))}</span>` : ''}</p>${p.leadWithThesis ? `
+        <p class="card-meta">${esc(headerMeta.join(' · '))}${p.placeholder && !p.leadWithThesis ? ` <span class="tag">${esc(t(p.status, lang))}</span>` : ''}</p>${credit}${p.leadWithThesis ? `
         <p class="lead measure">${esc(t(p.thesis, lang))}</p>` : ''}
       </div>
     </section>

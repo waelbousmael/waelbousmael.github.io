@@ -179,6 +179,7 @@ const site = {
     year: { ar: 'السنة', en: 'Year' },
     category: { ar: 'التصنيف', en: 'Category' },
     status: { ar: 'الحالة', en: 'Status' },
+    designBy: { ar: 'تصميم', en: 'Design by' },
     services: { ar: 'الخدمات', en: 'Services' },
     galleryNote: {
       ar: 'الصور أعلاه مراجع أجواء ومواد من مصورين عبر Unsplash، ضمن نموذج عرض مؤقت.',
@@ -1304,6 +1305,7 @@ const germanCopy = {
   'project.year': 'Jahr',
   'project.category': 'Kategorie',
   'project.status': 'Stand',
+  'project.designBy': 'Entwurf von',
   'project.services': 'Leistungen',
   'project.galleryNote': 'Diese Bilder sind Raum- und Materialreferenzen von Fotografen auf Unsplash und gehören zu einer vorläufigen Konzeptstudie.',
   'project.galleryNoteLink': 'Bildnachweise',
