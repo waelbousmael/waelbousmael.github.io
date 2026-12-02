@@ -289,16 +289,18 @@ function projectCard(p, lang, { wide = false, eager = false, sizes = wide ? IMAG
 
 function businessGraph(lang) {
   const d = site.domain;
+  const founder = { '@id': `${d}/#wael` };
+  const founderNames = { name: site.author.name.en, alternateName: site.author.name.ar };
   const contactPoint = site.phones.map((phone) => ({ '@type': 'ContactPoint',
     telephone: phone.e164, availableLanguage: LANGS, url: absUrl(lang, '/contact/') }));
   if (lang === 'de') return [
     { '@type': 'Organization', '@id': `${d}/#organization`, name: site.brand,
       url: d + '/', email: site.email, telephone: site.phoneE164,
       description: t(site.home.seoDesc, lang), contactPoint, sameAs: [site.linkedin],
-      logo: `${d}/assets/icons/apple-touch-icon.png` },
+      logo: `${d}/assets/icons/apple-touch-icon.png`, founder },
     { '@type': 'WebSite', '@id': `${d}/#website`, name: site.brand,
       url: d + '/', inLanguage: LANGS, publisher: { '@id': `${d}/#organization` } },
-    { '@type': 'Person', '@id': `${d}/#wael`, name: site.author.name.en,
+    { '@type': 'Person', ...founder, ...founderNames,
       jobTitle: t(site.about.name, lang).split('—').pop().trim(),
       description: t(site.about.bio, lang), url: absUrl(lang, '/about/'),
       sameAs: [site.author.linkedin],
@@ -310,7 +312,7 @@ function businessGraph(lang) {
   return [
     {
       '@type': 'Organization', '@id': `${d}/#organization`,
-      name: 'WB Studio', alternateName: 'Wael Bousmael', url: `${d}/`,
+      name: site.brand, url: `${d}/`, founder,
       logo: { '@type': 'ImageObject', url: `${d}/assets/icons/apple-touch-icon.png`, width: 512, height: 512 },
       image: site.ogImage, email: site.email, telephone: site.phoneE164,
       description: t(site.home.seoDesc, lang), contactPoint, sameAs: [site.linkedin]
@@ -339,12 +341,11 @@ function businessGraph(lang) {
         dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
         opens: '09:00', closes: '18:00'
       }],
-      founder: { '@id': `${d}/#wael` }, employee: { '@id': `${d}/#wael` },
+      founder, employee: founder,
       parentOrganization: { '@id': `${d}/#organization` }
     },
     {
-      '@type': 'Person', '@id': `${d}/#wael`,
-      name: 'Wael Bousmael', alternateName: 'وائل بو سماعيل', jobTitle: 'Architect',
+      '@type': 'Person', ...founder, ...founderNames, jobTitle: 'Architect',
       description: lang === 'ar'
         ? 'معماري ومنسق BIM بخبرة تتجاوز 12 عامًا في تصميم الفلل السكنية الفاخرة، من الفكرة الأولى حتى مخططات التنفيذ.'
         : 'Architect and BIM coordinator with 12+ years of experience in luxury residential villas, from first concept to construction documentation.',
