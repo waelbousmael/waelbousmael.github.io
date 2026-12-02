@@ -449,6 +449,22 @@
     <image:image><image:loc>https://wbstudio.xyz/assets/projects/montashiri-villa/gallery-01.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://wbstudio.xyz/remote-villa-design-saudi-arabia/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wbstudio.xyz/remote-villa-design-saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wbstudio.xyz/en/remote-villa-design-saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wbstudio.xyz/en/remote-villa-design-saudi-arabia/"/>
+    <image:image><image:loc>https://wbstudio.xyz/assets/projects/khamis-mushait-villa/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://wbstudio.xyz/assets/projects/khamis-mushait-villa/gallery-01.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wbstudio.xyz/en/remote-villa-design-saudi-arabia/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://wbstudio.xyz/remote-villa-design-saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wbstudio.xyz/en/remote-villa-design-saudi-arabia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wbstudio.xyz/en/remote-villa-design-saudi-arabia/"/>
+    <image:image><image:loc>https://wbstudio.xyz/assets/projects/khamis-mushait-villa/cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://wbstudio.xyz/assets/projects/khamis-mushait-villa/gallery-01.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://wbstudio.xyz/villa-renovation-design-jeddah/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://wbstudio.xyz/villa-renovation-design-jeddah/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://wbstudio.xyz/en/villa-renovation-design-jeddah/"/>

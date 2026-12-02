@@ -110,14 +110,20 @@ test('organization contact points expose the owner-approved numbers without addi
   }
 });
 
-test('the about pages identify the architect’s public LinkedIn profile', () => {
+test('the about pages identify the architect and studio’s public LinkedIn profiles', () => {
   const profile = 'https://de.linkedin.com/in/wael-bousmael';
+  const companyPage = 'https://www.linkedin.com/company/wb-studio-xyz/';
   for (const url of ['/about/', '/en/about/', '/de/ueber-uns/']) {
     const html = page(url);
-    const person = graph(html).find((node) => node['@type'] === 'Person');
+    const nodes = graph(html);
+    const person = nodes.find((node) => node['@type'] === 'Person');
+    const organization = nodes.find((node) => node['@type'] === 'Organization');
     assert.equal(person.name, 'Wael Bousmael');
     assert.deepEqual(person.sameAs, [profile]);
-    assert.ok(html.includes(`href="${profile}"`), `${url}: link to the public profile`);
+    assert.deepEqual(organization.sameAs, [companyPage]);
+    for (const link of [profile, companyPage]) {
+      assert.ok(html.includes(`href="${link}"`), `${url}: link to the corresponding public profile`);
+    }
   }
 });
 

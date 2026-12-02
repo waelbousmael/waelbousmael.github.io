@@ -6,6 +6,7 @@
 const site = {
   domain: 'https://wbstudio.xyz',
   brand: 'WB Studio',
+  linkedin: 'https://www.linkedin.com/company/wb-studio-xyz/',
   author: {
     name: { ar: 'وائل بو سماعيل', en: 'Wael Bousmael' },
     linkedin: 'https://de.linkedin.com/in/wael-bousmael'
@@ -293,6 +294,7 @@ const site = {
       en: 'Wael Bousmael is an architect and BIM coordinator with 12+ years of experience in luxury residential villas. He leads projects from early concept to IFC documentation, coordinating architectural, structural, and MEP disciplines to ensure build quality and minimize clashes. He has delivered projects in Germany, Lebanon, and Saudi Arabia, with a clear focus on turning strong design ideas into efficient, buildable outcomes.'
     },
     practiceTitle: { ar: 'الممارسة', en: 'The practice' },
+    studioLinkedinLabel: { ar: 'WB Studio على LinkedIn', en: 'WB Studio on LinkedIn', de: 'WB Studio auf LinkedIn' },
     practiceText: {
       ar: 'ممارسة معمارية مركزة تمنح كل مشروع اهتماماً مباشراً وقيادة تصميمية متسقة، مع شركاء موثوقين عند الحاجة. عملية هادئة وشفافة من أول رسم حتى التصميم النهائي.',
       en: 'A focused architectural practice that gives every project direct attention and consistent design leadership, with trusted partners brought in when needed. A calm, transparent process from the first sketch to the final design.'
@@ -530,7 +532,7 @@ const site = {
           a: { ar: 'تعتمد مدة التصميم على حجم الفيلا، والمخططات التي تحتاجها، ووقت مراجعة القرارات والتنسيق مع المختصين. بعد التصوّر المبدئي المجاني نتفق معك على المراحل والمدة المتوقعة قبل بدء العمل المدفوع.', en: 'The design timeline depends on the size of the villa, the drawings you need, and the time for reviews and coordination with specialists. After the free preliminary concept, we agree on the stages and expected timeline before paid work starts.' }
         }
       ],
-      related: ['villa-interior-design-jeddah', 'luxury-villa-design-jeddah', 'modern-villa-design-jeddah', 'obhur-villa-design', 'modern-hijazi-villa-design'],
+      related: ['villa-interior-design-jeddah', 'remote-villa-design-saudi-arabia', 'luxury-villa-design-jeddah', 'modern-villa-design-jeddah', 'obhur-villa-design', 'modern-hijazi-villa-design'],
       relatedProjects: ['montashiri-villa', 'khamis-mushait-villa'],
       image: { src: '/assets/projects/montashiri-villa/cover.webp', w: 1536, h: 960, alt: { ar: 'فيلا حجرية حديثة في جدة بشرفات مزروعة', en: 'Modern stone villa in Jeddah with planted terraces' } }
     },
@@ -612,6 +614,70 @@ const site = {
           ar: 'تصوّر لمطبخ فيلا المنتشري في أبحر، مع أربعة مقاعد عند الجزيرة وباب زجاجي يطلّ على الزرع',
           en: 'Proposed kitchen at Montashiri Villa in Obhur, with four island seats and a glazed door onto planting'
         }
+      }
+    },
+    {
+      slug: 'remote-villa-design-saudi-arabia',
+      label: { ar: 'تصميم الفلل عن بُعد في السعودية', en: 'Remote villa design in Saudi Arabia' },
+      summary: {
+        ar: 'إذا كانت أرضك خارج جدة، راجع التصميم مع وائل بو سماعيل عبر الفيديو والمخططات، واتفق على النطاق والأتعاب قبل العمل المدفوع.',
+        en: 'Design a villa on a plot outside Jeddah with Wael Bousmael through video reviews and shared drawings. Agree on scope and fees before paid work starts.'
+      },
+      seoTitle: { ar: 'تصميم الفلل عن بُعد في السعودية | WB Studio', en: 'Remote Villa Design in Saudi Arabia | WB Studio' },
+      seoDesc: {
+        ar: 'تصميم فيلا خارج جدة مع وائل بو سماعيل عن بُعد. تعرّف على ما ترسله عن الأرض وكيف تتفقان على المخططات والمدة والأتعاب. ابدأ بمكالمة مجانية.',
+        en: 'Plan your private villa outside Jeddah with Wael Bousmael. See what to share about the site and how we agree on drawings, timing and fees after a free call and concept.'
+      },
+      eyebrow: { ar: 'فلل خاصة خارج جدة', en: 'Private villas outside Jeddah' },
+      h1: { ar: 'تصميم الفلل عن بُعد في السعودية', en: 'Remote villa design in Saudi Arabia' },
+      intro: {
+        ar: 'إذا كانت أرضك خارج جدة، يمكنك مراجعة تصميم الفيلا مع وائل بو سماعيل عبر مكالمات الفيديو ومشاركة المخططات. نبدأ بمكالمة مجانية ثم نراجع معك تصوراً مبدئياً مجانياً. إذا ناسبك التوجّه، نتفق على المخططات والمدة المتوقعة وأتعاب التصميم قبل بدء العمل المدفوع.',
+        en: 'If your plot is outside Jeddah, you can review your villa design with Wael Bousmael through video calls and shared drawings. We begin with a free call and a free preliminary concept. Once the direction suits you, we agree on the drawings, expected design timeline and fee before paid work starts.'
+      },
+      sections: [
+        {
+          heading: { ar: 'ما الذي نحتاج إلى معرفته عن الأرض؟', en: 'What we need to know about the plot' },
+          body: {
+            ar: 'للمكالمة الأولى يكفي اسم المدينة أو الحي. أرسل مخطط الأرض أو صورها إن توفرت، خصوصاً ما يوضح جهة الشارع والمداخل المحتملة. إذا كانت الأرض منحدرة أو كانت مناسيبها غير واضحة، فقد يلزم رفع مساحي قبل تثبيت المداخل ومستويات البيت.',
+            en: 'For the first call, the city or district is enough. Share a site plan or photos if you have them, especially anything showing the street and possible entrances. If the land slopes or levels are unclear, a survey may be needed before setting entrances and floor levels.'
+          }
+        },
+        {
+          heading: { ar: 'مثال من عسير: فيلا خميس مشيط', en: 'An example from Aseer: Khamis Mushait Villa' },
+          example: {
+            project: 'khamis-mushait-villa',
+            images: ['gallery-01.webp'],
+            link: { ar: 'شاهد التصميم المقترح لفيلا خميس مشيط', en: 'See the Khamis Mushait Villa proposal' }
+          },
+          body: {
+            ar: 'في التصميم المقترح لفيلا خميس مشيط، يربط درج خارجي منحني الجلسة المظللة بالشرفة. هكذا يمكن الانتقال بينهما من الفناء. عند مراجعة أرضك، نناقش من أين تفضّل دخول البيت، ومتى تستخدم الجلسة الخارجية، وكيف تنتقل العائلة بين الداخل والخارج.',
+            en: 'In the Khamis Mushait Villa proposal, a curved outdoor stair connects the sheltered terrace to the balcony. The family can move between them from the courtyard. On your plot, we discuss where you want to enter, when you use outdoor seating, and how your family moves between indoors and out.'
+          }
+        },
+        {
+          heading: { ar: 'ما أتعاب التصميم وكم يستغرق؟', en: 'What determines the design fee and timeline?' },
+          body: {
+            ar: 'تعتمد الأتعاب على حجم الفيلا ونطاق المخططات ومستوى التفاصيل المطلوبة. ويتأثر الوقت بجاهزية معلومات الأرض والمراجعات والتنسيق المطلوب. نوضح في العرض أعمال التصميم ومدتها المتوقعة، لتتمكن من التخطيط لميزانية البناء والتشطيبات على حدة.',
+            en: 'The fee depends on the size of the villa, the drawings in scope and the level of detail you need. Timing depends on site information, design reviews and coordination. The proposal sets out the design work and its expected duration, so you can budget separately for construction and finishes.'
+          }
+        }
+      ],
+      serviceType: 'Remote villa design',
+      faq: [
+        {
+          q: { ar: 'هل يمكن تصميم الفيلا من دون أن أسافر إلى جدة؟', en: 'Can I design my villa without travelling to Jeddah?' },
+          a: { ar: 'نعم. نراجع التصميم معك عبر مكالمات الفيديو ونتشارك المخططات، ونوضح في بداية المشروع ما قد يحتاج إلى معاينة في الموقع أو مراجعة مختص.', en: 'Yes. We review the design with you by video and share the drawings. At the start we identify what may need site verification or a specialist review.' }
+        },
+        {
+          q: { ar: 'هل يمكن أن يشمل العرض التصميم الداخلي؟', en: 'Can the proposal include interior design?' },
+          a: { ar: 'نعم. يمكنك تحديد الغرف التي تهمّك، مثل المجلس والصالة والمطبخ، لنوضح ما يشمله العرض من توزيع للأثاث والإضاءة واختيارات المواد.', en: 'Yes. Tell us which rooms matter to you, such as the majlis, family room and kitchen, so we can specify the furniture layouts, lighting and material selections in the proposal.' }
+        }
+      ],
+      related: ['villa-design-jeddah', 'villa-interior-design-jeddah'],
+      relatedProjects: ['khamis-mushait-villa', 'montashiri-villa'],
+      image: {
+        src: '/assets/projects/khamis-mushait-villa/cover.webp', w: 1504, h: 940,
+        alt: { ar: 'تصميم مقترح لفيلا خميس مشيط بعسير، مع درج خارجي منحني وشرفة مظللة', en: 'Proposed villa in Khamis Mushait, Aseer, with a curved outdoor stair and shaded balcony' }
       }
     },
     {

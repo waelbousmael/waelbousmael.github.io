@@ -293,7 +293,7 @@ function businessGraph(lang) {
   if (lang === 'de') return [
     { '@type': 'Organization', '@id': `${d}/#organization`, name: site.brand,
       url: d + '/', email: site.email, telephone: site.phoneE164,
-      description: t(site.home.seoDesc, lang), contactPoint,
+      description: t(site.home.seoDesc, lang), contactPoint, sameAs: [site.linkedin],
       logo: `${d}/assets/icons/apple-touch-icon.png` },
     { '@type': 'WebSite', '@id': `${d}/#website`, name: site.brand,
       url: d + '/', inLanguage: LANGS, publisher: { '@id': `${d}/#organization` } },
@@ -312,7 +312,7 @@ function businessGraph(lang) {
       name: 'WB Studio', alternateName: 'Wael Bousmael', url: `${d}/`,
       logo: { '@type': 'ImageObject', url: `${d}/assets/icons/apple-touch-icon.png`, width: 512, height: 512 },
       image: site.ogImage, email: site.email, telephone: site.phoneE164,
-      description: t(site.home.seoDesc, lang), contactPoint
+      description: t(site.home.seoDesc, lang), contactPoint, sameAs: [site.linkedin]
     },
     {
       '@type': 'WebSite', '@id': `${d}/#website`, url: `${d}/`,
@@ -778,6 +778,7 @@ ${header(lang, 'about')}
         <p><a class="text-link" href="${esc(site.author.linkedin)}">${esc(t(a.linkedinLabel, lang))}</a></p>
         <h3>${esc(t(a.practiceTitle, lang))}</h3>
         <p>${esc(t(a.practiceText, lang))}</p>
+        <p><a class="text-link" href="${esc(site.linkedin)}">${esc(t(a.studioLinkedinLabel, lang))}</a></p>
       </div>
     </div>
   </section>
