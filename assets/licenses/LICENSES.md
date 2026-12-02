@@ -3,6 +3,13 @@
 Every external asset used on wbstudio.xyz is recorded here. Update this file
 whenever an image is added, replaced, or removed.
 
+## Arabic type
+
+Tajawal is loaded from [Google Fonts](https://fonts.google.com/specimen/Tajawal)
+under the [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/tajawal/OFL.txt).
+The font stack may use a local installation of Dubai. The site only serves
+the open fallback through Google Fonts.
+
 ## Studio work and concept studies
 
 WB Studio supplies the images for its own projects, including the homepage

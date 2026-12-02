@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&amp;family=Cormorant+Garamond:wght@400;600&amp;family=IBM+Plex+Sans+Arabic:wght@400&amp;family=Inter:wght@400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;family=Inter:wght@400&amp;family=Tajawal:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <style>
     body { min-height: 100svh; display: grid; place-items: center; padding: clamp(2rem, 6vw, 5rem) var(--pad); }
@@ -22,8 +22,8 @@
     .recovery nav { display: flex; flex-wrap: wrap; gap: .5rem; }
     .recovery nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: .94rem; text-decoration: none; }
     .recovery nav a:hover, .recovery nav a:focus-visible { color: var(--ink); background: var(--surface); }
-    .recovery[lang="ar"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; }
-    .recovery[lang="ar"] h2 { font-family: "Amiri", serif; letter-spacing: 0; }
+    .recovery[lang="ar"], .recovery[lang="ar"] h2 { font-family: var(--font-arabic); }
+    .recovery[lang="ar"] h2 { letter-spacing: 0; }
   </style>
 </head>
 <body>

@@ -39,7 +39,7 @@ const site = {
   },
 
   fonts: {
-    ar: 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap',
+    ar: 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap',
     en: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap'
   },
 
@@ -273,7 +273,7 @@ const site = {
 
   about: {
     seoTitle: {
-      ar: 'وائل بو سماعيل | معماري فلل في جدة — WB Studio',
+      ar: 'وائل بو سماعيل (Wael Bousmael) | معماري فلل في جدة — WB Studio',
       en: 'Wael Bousmael | Villa Architect in Jeddah — WB Studio'
     },
     seoDesc: {
@@ -289,7 +289,7 @@ const site = {
     linkedinLabel: { ar: 'الملف المهني على LinkedIn', en: 'Professional profile on LinkedIn', de: 'Berufsprofil auf LinkedIn' },
     // Bio preserved verbatim from the original site.
     bio: {
-      ar: 'وائل بو سماعيل معماري ومنسق BIM بخبرة تتجاوز 12 عامًا في تصميم الفلل السكنية الفاخرة. يقود المشروع من الفكرة الأولى حتى مخططات التنفيذ (IFC)، مع تنسيق كامل بين المعماري والإنشائي والميكانيكي لضمان جودة التنفيذ وتقليل التعارضات. عمل على مشاريع في ألمانيا ولبنان والسعودية، ويركّز على تحويل الرؤية التصميمية إلى نتائج قابلة للبناء بكفاءة ووضوح.',
+      ar: 'وائل بو سماعيل (Wael Bousmael) معماري ومنسق BIM بخبرة تتجاوز 12 عامًا في تصميم الفلل السكنية الفاخرة. يقود المشروع من الفكرة الأولى حتى مخططات التنفيذ (IFC)، مع تنسيق كامل بين المعماري والإنشائي والميكانيكي لضمان جودة التنفيذ وتقليل التعارضات. عمل على مشاريع في ألمانيا ولبنان والسعودية، ويركّز على تحويل الرؤية التصميمية إلى نتائج قابلة للبناء بكفاءة ووضوح.',
       en: 'Wael Bousmael is an architect and BIM coordinator with 12+ years of experience in luxury residential villas. He leads projects from early concept to IFC documentation, coordinating architectural, structural, and MEP disciplines to ensure build quality and minimize clashes. He has delivered projects in Germany, Lebanon, and Saudi Arabia, with a clear focus on turning strong design ideas into efficient, buildable outcomes.'
     },
     practiceTitle: { ar: 'الممارسة', en: 'The practice' },

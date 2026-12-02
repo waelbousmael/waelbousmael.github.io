@@ -3,8 +3,8 @@
    Warm-white / charcoal / stone / terracotta. Image-led, calm.
    One stylesheet for both languages: layout uses logical
    properties so RTL (Arabic) and LTR (English) share the code.
-   Fonts: AR  Amiri (display) + IBM Plex Sans Arabic (body)
-          EN  Cormorant Garamond (display) + Inter (body)
+   Fonts: AR     Dubai (local) or Tajawal (web)
+          EN/DE  Cormorant Garamond (display) + Inter (body)
    ============================================================ */
 
 :root {
@@ -29,12 +29,13 @@
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Dubai", "Tajawal", system-ui, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 html[lang="ar"] {
-  --font-display: "Amiri", "IBM Plex Sans Arabic", serif;
-  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-arabic);
+  --font-body: var(--font-arabic);
 }
 
 /* ── reset / base ── */
@@ -93,9 +94,9 @@ h1, h2, h3, .display, .display-xl {
 
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="ar"] .display, html[lang="ar"] .display-xl {
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.44;
 }
 
 .display-xl { font-size: clamp(2.3rem, 5.5vw, 4.1rem); }

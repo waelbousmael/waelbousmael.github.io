@@ -40,8 +40,9 @@ the spirit of high-end architecture studios — while keeping the conversion pat
   The homepage's two image-overlay buttons stack vertically at every width.
   Its primary button uses a 50%-transparent terracotta fill with opaque text;
   its secondary button stays transparent with only an outline, including on hover.
-- Type: AR display Amiri / body IBM Plex Sans Arabic; EN/DE display Cormorant
-  Garamond / body Inter. Never letterspace Arabic. Uppercase/letterspacing
+- Type: AR Dubai if installed on the visitor’s device, with Tajawal from
+  Google Fonts as the web fallback. EN/DE display Cormorant Garamond / body
+  Inter. Never letterspace Arabic. Uppercase/letterspacing
   effects are limited to English/German selectors; never apply them to Arabic.
 - Whitespace is the main design material — section gaps use the
   `--gap-section` clamps; don't compress them to fit more content.
