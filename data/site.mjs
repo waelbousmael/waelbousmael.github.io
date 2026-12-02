@@ -311,11 +311,15 @@ const site = {
     },
     h1: { ar: 'تواصل', en: 'Contact' },
     intro: {
-      ar: 'هل تفكّر ببناء فيلا أو تجديد منزلك؟ نناقش ما تحتاجه في مكالمة مجانية، ثم نراجع معاً تصوراً مبدئياً مجانياً. يبدأ العمل المدفوع بعد اتفاقنا على التصميم ونطاق العمل والأتعاب.',
-      en: 'Are you building a villa or renovating your home? We’ll discuss what you need on a free call, then review a free preliminary concept together. Paid work starts once we agree on the direction, scope and fee.'
+      ar: 'هل تفكّر ببناء فيلا أو تجديد منزلك؟ نناقش ما تحتاجه في مكالمة مجانية، ثم نراجع معاً تصوراً مبدئياً مجانياً. يبدأ العمل المدفوع فقط بعد أن نتّفق على توجّه التصميم ونطاق العمل والأتعاب.',
+      en: 'Are you building a villa or renovating your home? We’ll discuss what you need on a free call, then review a free preliminary concept together. Paid work starts only after we agree on the design direction, scope and fee.'
     },
     whatsappCta: { ar: 'احجز مكالمة مجانية عبر واتساب', en: 'Book a free call on WhatsApp' },
     directTitle: { ar: 'تواصل مباشر', en: 'Direct contact' },
+    firstCall: {
+      ar: 'للمكالمة الأولى، اذكر المدينة أو الحي، وما إذا كنت تخطّط لبناء جديد أو لتجديد بيت قائم. وإذا كنت تعرف المساحة التقريبية للأرض أو البيت، أضفها إلى رسالتك.',
+      en: 'For our first call, tell me the city or district and whether you’re building or renovating. If you know the approximate area of the plot or home, include it in your message.'
+    },
     faqTitle: { ar: 'أسئلة شائعة عن تصميم الفلل الخاصة', en: 'Frequently asked questions about private villa design' }
   },
 
@@ -483,7 +487,7 @@ const site = {
           example: {
             project: 'montashiri-villa',
             images: ['gallery-01.webp'],
-            link: { ar: 'شاهد الواجهة والمطبخ في تصميم فيلا المنتشري', en: 'See the facade and kitchen at Montashiri Villa' }
+            link: { ar: 'شاهد كيف يجمع تصميم فيلا المنتشري بين الخصوصية والضوء', en: 'See how the Montashiri Villa design balances privacy and daylight' }
           },
           body: {
             ar: 'نحدّد موضع النافذة من داخل الغرفة أولاً. ما الذي تراه العائلة من جلستها، ومن يستطيع أن يراها من الشارع؟ في تصميم فيلا المنتشري بأبحر، تطلّ غرفة المعيشة المزدوجة الارتفاع على فناء مزروع من خلال واجهة زجاجية واسعة. أمّا جهة الشارع، فتحدّد الجدران الحجرية والسواتر الخشبية ما ينكشف من البيت للمارة.',
@@ -901,30 +905,30 @@ const site = {
         en: 'The stone facade is one part of this villa design in Obhur. The project page also shows the living room and kitchen. When requesting a fee proposal, specify which rooms you want the interior design to cover.'
       },
       date: '2026-05-20',
-      updated: '2026-11-21',
+      updated: '2026-12-02',
       title: { ar: 'كم تكلفة تصميم فيلا في جدة؟ دليل عملي — WB Studio', en: 'How Much Does Villa Design Cost in Jeddah? A Practical Guide — WB Studio' },
       desc: {
-        ar: 'ما الذي يحدّد تكلفة تصميم فيلا خاصة في جدة، وكيف تخطّط لميزانية التصميم بوضوح قبل أن تبدأ.',
-        en: 'What determines the cost of designing a private villa in Jeddah, and how to plan your design budget clearly before you start.'
+        ar: 'تعرّف على ما تشمله أتعاب تصميم الفيلا في جدة، وكيف تقارن بين عرضين بحسب المخططات والتصميم الداخلي والتنسيق الهندسي.',
+        en: 'See what villa design fees in Jeddah cover and how to compare proposals by drawings, interior design and engineering coordination.'
       },
       h1: { ar: 'كم تكلفة تصميم فيلا في جدة؟', en: 'How much does villa design cost in Jeddah?' },
       intro: {
-        ar: 'سؤال يطرحه كل صاحب أرض، والإجابة الصادقة: «حسب». لكن هناك عوامل واضحة تحدّد التكلفة، وفهمها يساعدك على التخطيط بثقة.',
-        en: 'It’s the first question every landowner asks, and the honest answer is “it depends.” But clear factors drive the cost, and understanding them helps you plan with confidence.'
+        ar: 'تغطّي أتعاب تصميم الفيلا في جدة أعمال التصميم والمخططات المتفق عليها. وتتحدّد بحسب مساحة البناء وتعقيد المشروع ونطاق العمل. وتشمل ميزانية البناء البنود التي يسعّرها المقاول، مثل المواد والعمالة والتشطيبات.',
+        en: 'Villa design fees in Jeddah cover the design work and drawings specified in the proposal. They depend on the size of the villa, the complexity of the design and the agreed scope. The construction budget covers items priced by the contractor, such as materials, labour and finishes.'
       },
       sections: [
         {
-          heading: { ar: 'ما الذي يحدّد التكلفة', en: 'What drives the cost' },
+          heading: { ar: 'ما الذي يحدّد أتعاب التصميم؟', en: 'What determines the design fee?' },
           body: {
-            ar: 'مساحة الأرض والبناء، تعقيد التصميم، نطاق المخرجات (فكرة فقط أم حزمة تنفيذ كاملة)، ومستوى التنسيق الهندسي. كلما زاد النطاق والتفصيل، زادت القيمة والتكلفة.',
-            en: 'Plot and built-up area, design complexity, the scope of deliverables (concept only vs. a full construction package), and the level of engineering coordination. The greater the scope and detail, the greater the value — and the cost.'
+            ar: 'قد يشمل العرض التصور المعماري وتوزيع الغرف، أو يمتدّ إلى إعداد حزمة للتنفيذ تضم المخططات والمقاطع والواجهات والتفاصيل المعمارية. وتؤثّر مساحة الأرض والبناء ومستوى التفاصيل والتنسيق الهندسي المطلوب في الأتعاب.',
+            en: 'A proposal might cover the architectural concept and room layouts, or extend to a construction drawing package with floor plans, sections, elevations and architectural details. Plot size, built-up area, the level of detail and the engineering coordination needed all affect the fee.'
           }
         },
         {
-          heading: { ar: 'رسوم التصميم مقابل تكلفة البناء', en: 'Design fees vs. construction cost' },
+          heading: { ar: 'كيف تقارن بين عرضين للتصميم؟', en: 'How do you compare two design proposals?' },
           body: {
-            ar: 'تغطّي أتعاب التصميم العمل والمخططات المذكورة في العرض. أمّا ميزانية البناء فتشمل البنود التي يسعّرها المقاول، مثل المواد والعمالة والتشطيبات. عند مقارنة عرضين للتصميم، راجع نطاق المخططات والتنسيق المشمول في كل منهما.',
-            en: 'Design fees cover the work and drawings listed in the proposal. The construction budget covers items the contractor prices, including materials, labour and finishes. When comparing two design proposals, check which drawings and coordination work each fee includes.'
+            ar: 'اطلب قائمة بالمخططات المشمولة في كل عرض. حدّد الغرف التي تريد أن يشملها التصميم الداخلي، واسأل عن التنسيق مع مختصي الإنشاء والأعمال الميكانيكية والكهربائية قبل مقارنة الأتعاب.',
+            en: 'Ask for a list of the drawings included in each proposal. Name the rooms you want the interior design to cover, and check whether coordination with structural, mechanical and electrical specialists is included before comparing fees.'
           }
         },
         {

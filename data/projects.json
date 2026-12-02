@@ -170,15 +170,16 @@
       "category": { "ar": "فلل", "en": "Villas", "de": "Villen" },
       "location": { "ar": "أبحر، جدة", "en": "Obhur, Jeddah", "de": "Obhur, Jeddah, Saudi-Arabien" },
       "status": { "ar": "قيد التصميم", "en": "In design", "de": "In Planung" },
+      "leadWithThesis": true,
       "excerpt": {
         "ar": "تصميم فيلا عائلية في أبحر بجدة. تمنح الشرائح الأفقية البيت خصوصية من جهة الشارع، وتطل صالة المعيشة بارتفاع طابقين على فناء مزروع.",
         "en": "Design for a family villa in Obhur, Jeddah. Screens give the ground floor privacy from the street, and a double-height living room opens onto a planted courtyard.",
         "de": "Entwurf einer Familienvilla in Obhur, Jeddah. Lamellen schützen das Erdgeschoss vor Einblicken. Der zweigeschossige Wohnraum öffnet sich zum bepflanzten Hof."
       },
       "thesis": {
-        "ar": "على الشارع السكني في أبحر، تحجب الشرائح الأفقية جزءاً من الواجهة عند مستوى المارّة. أما صالة المعيشة العائلية فتطل من الداخل على فناء مزروع، بواجهة زجاجية تمتد على ارتفاع طابقين.",
-        "en": "Horizontal screens along the street edge limit the view into the house at eye level. The family living room faces a planted court, with windows on two levels.",
-        "de": "Waagerechte Lamellen begrenzen auf Augenhöhe den Einblick von der Wohnstraße. Der Wohnraum der Familie öffnet sich mit Fenstern auf zwei Ebenen zu einem bepflanzten Hof."
+        "ar": "تحدّ الشرائح الأفقية من انكشاف الطابق الأرضي للمارة. وفي الداخل، تطلّ صالة المعيشة العائلية بارتفاع طابقين على فناء مزروع.",
+        "en": "Horizontal screens limit street-level views into the ground floor. Inside, the double-height family living room opens onto a planted courtyard.",
+        "de": "Waagerechte Lamellen begrenzen den Einblick von der Straße ins Erdgeschoss. Der zweigeschossige Wohnraum der Familie öffnet sich zu einem bepflanzten Innenhof."
       },
       "body": [
         {

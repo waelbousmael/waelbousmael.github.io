@@ -608,6 +608,9 @@ function renderProject(p, lang) {
   const relatedService = landingsFor(lang).find((entry) => entry.slug === serviceSlug);
   if (serviceSlug && !relatedService) throw new Error(`Unknown service ${serviceSlug} for ${p.slug} (${lang})`);
   const metaTitle = `${t(p.title, lang)} | ${t(p.location, lang)} — ${site.brand}`;
+  const headerMeta = p.leadWithThesis
+    ? [t(p.location, lang), t(p.status, lang)]
+    : [t(p.category, lang), t(p.location, lang), p.year];
   const gallery = p.gallery.map((g) => {
     const layoutClass = g.layout === 'half' ? 'g-half' : (g.w >= g.h ? 'g-wide' : 'g-tall');
     return `<figure class="${layoutClass}" data-reveal>${img(g, lang, { sizes: layoutClass === 'g-half' ? '(max-width: 860px) 100vw, (min-width: 1400px) calc(50vw - 28px), 48vw' : '100vw' })}${g.caption ? `
@@ -653,7 +656,8 @@ ${header(lang, 'work')}
       <div class="wrap">
         <p class="crumb"><a href="${langPath(lang, '/work/')}">${arrow(lang) === '→' ? '←' : '→'} ${esc(t(pr.backToWork, lang))}</a></p>
         <h1 class="display-xl">${esc(t(p.title, lang))}</h1>
-        <p class="card-meta">${esc([t(p.category, lang), t(p.location, lang), p.year].join(' · '))}${p.placeholder ? ` <span class="tag">${esc(t(p.status, lang))}</span>` : ''}</p>
+        <p class="card-meta">${esc(headerMeta.join(' · '))}${p.placeholder && !p.leadWithThesis ? ` <span class="tag">${esc(t(p.status, lang))}</span>` : ''}</p>${p.leadWithThesis ? `
+        <p class="lead measure">${esc(t(p.thesis, lang))}</p>` : ''}
       </div>
     </section>
     <div class="wrap full-bleed" data-reveal>
@@ -661,8 +665,8 @@ ${header(lang, 'work')}
     </div>
     <section class="section-sm" data-reveal>
       <div class="wrap project-intro-grid">
-        <div class="project-story flow">
-          <p class="thesis">${esc(t(p.thesis, lang))}</p>
+        <div class="project-story flow">${p.leadWithThesis ? '' : `
+          <p class="thesis">${esc(t(p.thesis, lang))}</p>`}
           ${p.body.map((para) => `<p>${esc(t(para, lang))}</p>`).join('\n          ')}${relatedService ? `
           <a class="project-service-link text-link" href="${langPath(lang, `/${relatedService.slug}/`)}">${esc(t(relatedService.label, lang))} ${arrow(lang)}</a>` : ''}
         </div>
@@ -792,6 +796,7 @@ ${footer(lang)}
 function renderContact(lang) {
   const c = site.contactPage;
   const f = site.form;
+  const firstCall = c.firstCall[lang];
   return `${head({
     lang,
     title: t(c.seoTitle, lang),
@@ -811,7 +816,7 @@ ${header(lang, 'contact')}
       </div>
       <div class="direct-contact">
         <p class="footer-title">${esc(t(c.directTitle, lang))}</p>
-        <a href="mailto:${site.email}" dir="ltr">${site.email}</a>
+        ${firstCall ? `<p class="measure">${esc(firstCall)}</p>\n        ` : ''}<a href="mailto:${site.email}" dir="ltr">${site.email}</a>
         ${phoneLinks(lang)}
       </div>
     </div>

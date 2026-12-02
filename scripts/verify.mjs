@@ -531,11 +531,21 @@ const assertProjectPage = (page, project, projectIndex, lang, prefix, label, por
   const intro = elementWithClasses(page, 'project-intro-grid', `${pageLabel} must use the editorial intro grid`);
   const story = elementWithClasses(intro.inner, ['project-story', 'flow'], `${pageLabel} must group its narrative in the project story`);
   const storyParagraphs = elements(story.inner, { tag: 'p' });
-  assert.equal(storyParagraphs.length, project.body.length + 1, `${pageLabel} story must contain the thesis followed by every body paragraph`);
-  assert.ok(hasClassTokens(storyParagraphs[0].open, 'thesis'), `${pageLabel} story must begin with the thesis`);
-  has(storyParagraphs[0].inner, htmlEscape(project.thesis[lang]), `${pageLabel} must retain its localized thesis`);
+  if (project.leadWithThesis) {
+    const pageHead = elementWithClasses(page, 'page-head', `${pageLabel} must have a project header`);
+    const metadata = elementWithClasses(pageHead.inner, 'card-meta', `${pageLabel} must show location and status beside the title`);
+    const thesis = elementWithClasses(pageHead.inner, 'lead', `${pageLabel} must show its thesis before the cover`);
+    assert.equal(metadata.inner.trim(), htmlEscape([project.location[lang], project.status[lang]].join(' · ')));
+    assert.ok(pageHead.index < cover.index, `${pageLabel} project header must appear before the cover`);
+    has(thesis.inner, htmlEscape(project.thesis[lang]), `${pageLabel} must retain its localized thesis`);
+  } else {
+    assert.ok(hasClassTokens(storyParagraphs[0].open, 'thesis'), `${pageLabel} story must begin with the thesis`);
+    has(storyParagraphs[0].inner, htmlEscape(project.thesis[lang]), `${pageLabel} must retain its localized thesis`);
+  }
+  const bodyParagraphs = project.leadWithThesis ? storyParagraphs : storyParagraphs.slice(1);
+  assert.equal(bodyParagraphs.length, project.body.length, `${pageLabel} story must contain every body paragraph`);
   for (const [bodyIndex, paragraph] of project.body.entries()) {
-    has(storyParagraphs[bodyIndex + 1].inner, htmlEscape(paragraph[lang]), `${pageLabel} must retain localized body paragraph ${bodyIndex + 1}`);
+    has(bodyParagraphs[bodyIndex].inner, htmlEscape(paragraph[lang]), `${pageLabel} must retain localized body paragraph ${bodyIndex + 1}`);
   }
 
   const details = elementWithClasses(intro.inner, 'details', `${pageLabel} must retain its project details`, 'dl');
