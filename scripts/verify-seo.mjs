@@ -110,6 +110,17 @@ test('organization contact points expose the owner-approved numbers without addi
   }
 });
 
+test('the about pages identify the architect’s public LinkedIn profile', () => {
+  const profile = 'https://de.linkedin.com/in/wael-bousmael';
+  for (const url of ['/about/', '/en/about/', '/de/ueber-uns/']) {
+    const html = page(url);
+    const person = graph(html).find((node) => node['@type'] === 'Person');
+    assert.equal(person.name, 'Wael Bousmael');
+    assert.deepEqual(person.sameAs, [profile]);
+    assert.ok(html.includes(`href="${profile}"`), `${url}: link to the public profile`);
+  }
+});
+
 test('indexable pages have distinct metadata and localized canonical page entities', () => {
   const titles = new Set();
   const descriptions = new Set();

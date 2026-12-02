@@ -6,7 +6,10 @@
 const site = {
   domain: 'https://wbstudio.xyz',
   brand: 'WB Studio',
-  author: { name: { ar: 'وائل بو سماعيل', en: 'Wael Bousmael' } },
+  author: {
+    name: { ar: 'وائل بو سماعيل', en: 'Wael Bousmael' },
+    linkedin: 'https://de.linkedin.com/in/wael-bousmael'
+  },
 
   // ── Contact (do not change without the owner's approval — used in JSON-LD claims) ──
   phoneDisplay: '+966 53 806 0383',
@@ -76,20 +79,20 @@ const site = {
 
   home: {
     seoTitle: {
-      ar: 'تصميم فلل ومنازل في جدة والخليج | WB Studio',
-      en: 'Villa & Home Design in Jeddah | WB Studio'
+      ar: 'تصميم فلل ومنازل خاصة في جدة والسعودية | WB Studio',
+      en: 'Private Villa Design in Saudi Arabia | WB Studio Jeddah'
     },
     seoDesc: {
-      ar: 'مهندس معماري لتصميم الفلل والمنازل الخاصة في جدة والسعودية والخليج. مكالمة مجانية، تصور مبدئي مجاني، واتفاق مدفوع فقط بعد وضوح الرؤية والتوافق.',
-      en: 'Private villa and home design in Jeddah and the Gulf, from concept to construction drawings. Free call and preliminary concept before any paid agreement.'
+      ar: 'وائل بو سماعيل، مهندس معماري لتصميم الفلل والتصميم الداخلي في جدة والسعودية. نراعي أولويات عائلتك وميزانيتك، ونبدأ بمكالمة وتصور مبدئي مجانيين.',
+      en: 'Wael Bousmael designs private villas and interiors in Jeddah and across Saudi Arabia. Start with a free call and preliminary concept shaped by your priorities and budget.'
     },
     h1: {
       ar: 'نصمم فلل ومنازل خاصة في جدة والخليج',
       en: 'We design private villas and homes in Jeddah and the Gulf'
     },
     positioning: {
-      ar: 'تصميم معماري يقوده وائل بو سماعيل، يراعي خصوصية عائلتك وضوء البيت وتفاصيل الحياة اليومية — من الفكرة إلى مخططات التنفيذ.',
-      en: 'Architecture led by Wael Bousmael, shaped around your family’s privacy, daylight and daily life — from concept to construction drawings.'
+      ar: 'يقود وائل بو سماعيل تصميم فيلتك وداخلها بما يناسب حياة عائلتك وذوقها. نحدد معك أولويات البيت ونراعي ميزانيتك والوقت المتاح، من التصوّر الأول إلى مخططات التنفيذ.',
+      en: 'Wael Bousmael designs your villa and its interiors around how your family lives and what you want your home to feel like. Your priorities, budget and timeline guide the design from the first concept to construction drawings.'
     },
     ctaWhatsapp: { ar: 'احجز استشارة مجانية', en: 'Book free consultation' },
     ctaForm: { ar: 'أرسل تفاصيل مشروعك', en: 'Share your project details' },
@@ -104,6 +107,11 @@ const site = {
         title: { ar: 'تصميم فيلا خاصة في جدة', en: 'Private villa design in Jeddah' },
         text: { ar: 'من قراءة الأرض والاحتياجات إلى فكرة معمارية بهوية واضحة.', en: 'From reading the plot and brief to an architectural idea with a clear identity.' },
         href: '/villa-design-jeddah/'
+      },
+      {
+        title: { ar: 'التصميم الداخلي للفلل', en: 'Villa interior design' },
+        text: { ar: 'توزيع الأثاث والإضاءة واختيار المواد للمجلس والصالة والمطبخ بحسب استخدام عائلتك وميزانيتك.', en: 'Furniture layouts, lighting and finishes for the majlis, family room and kitchen, guided by how you live and your budget.' },
+        href: '/villa-interior-design-jeddah/'
       },
       {
         title: { ar: 'الخصوصية والضيافة والمناخ', en: 'Privacy, hospitality and climate' },
@@ -204,10 +212,10 @@ const site = {
         }
       },
       {
-        title: { ar: 'التوجه الداخلي', en: 'Interior direction' },
+        title: { ar: 'التصميم الداخلي للفلل', en: 'Villa interior design' },
         text: {
-          ar: 'تسلسل الغرف وأجواء المواد وتوظيف الإضاءة الطبيعية — قرارات تصميمية تحافظ على تجربة متناسقة ومتكاملة.',
-          en: 'Room sequencing, material atmosphere and the use of natural light — design decisions that keep the experience coherent and integrated.'
+          ar: 'توزيع الغرف والأثاث، واختيار المواد والإضاءة بحسب طريقة استخدامك للبيت. نتفق معك على الغرف المطلوبة ومستوى التفاصيل في عرض التصميم.',
+          en: 'Room and furniture layouts, materials and lighting tailored to how you use the home. The design proposal specifies the rooms and level of detail we agree with you.'
         }
       },
       {
@@ -230,8 +238,8 @@ const site = {
       {
         title: { ar: 'مكالمة مجانية لمراجعة الأرض', en: 'Free call to review the plot' },
         text: {
-          ar: 'مراجعة الأرض وأهداف نمط الحياة وتحديد واضح للمنزل الذي تريد العيش فيه.',
-          en: 'A review of the plot and lifestyle goals, with a clear definition of the home you want to live in.'
+          ar: 'نراجع الأرض ونناقش كيف تعيش عائلتك وما الذي يهمّها في البيت. نتحدث عن الميزانية التقريبية والوقت المتاح لنحدد معك أولويات التصميم.',
+          en: 'We review your plot and discuss what matters most in the home, how your family lives, and the budget and time you have for the project.'
         },
         image: {
           src: '/assets/images/workflow-1.webp', w: 600, h: 600,
@@ -241,8 +249,8 @@ const site = {
       {
         title: { ar: 'تصور مبدئي مجاني', en: 'Free preliminary concept' },
         text: {
-          ar: 'نناقش الاتجاه الأولي عبر مكالمة فيديو قبل أي التزام — فكرة معمارية وأجواء داخلية منسجمة مع أولوياتك.',
-          en: 'We discuss the initial direction on a video call before any commitment — an architectural concept and interior atmosphere aligned with your priorities.'
+          ar: 'نراجع معك التصور المبدئي عبر مكالمة فيديو. نناقش أين تحتاج إلى مساحة أو تفاصيل أكثر، وأين يكفي حلّ أبسط يحقق ما تريده.',
+          en: 'We review the preliminary concept with you on a video call. We discuss where more space or detail would make a difference and where a simpler solution meets your needs.'
         },
         image: {
           src: '/assets/images/workflow-2.webp', w: 571, h: 571,
@@ -252,8 +260,8 @@ const site = {
       {
         title: { ar: 'اتفاق مدفوع بعد التوافق فقط', en: 'Paid agreement only after alignment' },
         text: {
-          ar: 'إذا كان الاتجاه مناسباً، ننتقل إلى الاتفاق وبدء التصميم التفصيلي — حزمة تصميم تقود الاستشاريين والمقاولين بوضوح.',
-          en: 'If the direction is right, we move into the agreement and detailed design — a design package that leads consultants and contractors with clarity.'
+          ar: 'بعد أن يناسبك التصور، نتّفق معك على المخططات المطلوبة والمدة المتوقعة وأتعاب التصميم. بعدها يبدأ العمل المدفوع وتطوير المخططات التي سيحتاجها الاستشاريون والمقاول.',
+          en: 'Once the concept suits you, we agree on the drawings you need, the expected design timeline and the fee. Paid work then begins on the drawings your consultants and contractor will use.'
         },
         image: {
           src: '/assets/images/workflow-3.webp', w: 600, h: 600,
@@ -278,6 +286,7 @@ const site = {
       en: 'A boutique, founder-led architecture studio dedicated to private villas and homes in Jeddah and across the Gulf. It pairs refined modern design with a Lebanese sensibility for stone, light and proportion, and a close read of how Saudi families actually live — considered houses with a clear identity, delivered in person or remotely.'
     },
     name: { ar: 'وائل بو سماعيل — معماري', en: 'Wael Bousmael — Architect' },
+    linkedinLabel: { ar: 'الملف المهني على LinkedIn', en: 'Professional profile on LinkedIn', de: 'Berufsprofil auf LinkedIn' },
     // Bio preserved verbatim from the original site.
     bio: {
       ar: 'وائل بو سماعيل معماري ومنسق BIM بخبرة تتجاوز 12 عامًا في تصميم الفلل السكنية الفاخرة. يقود المشروع من الفكرة الأولى حتى مخططات التنفيذ (IFC)، مع تنسيق كامل بين المعماري والإنشائي والميكانيكي لضمان جودة التنفيذ وتقليل التعارضات. عمل على مشاريع في ألمانيا ولبنان والسعودية، ويركّز على تحويل الرؤية التصميمية إلى نتائج قابلة للبناء بكفاءة ووضوح.',
@@ -495,10 +504,10 @@ const site = {
           }
         },
         {
-          heading: { ar: 'ما الذي يوضّحه التصور الأول؟', en: 'What the first concept helps you decide' },
+          heading: { ar: 'ما الذي نقرّره قبل تطوير المخططات؟', en: 'What we decide before developing the drawings' },
           body: {
-            ar: 'نراجع معك موقع الغرف واتجاه الفتحات وعلاقة البيت بالفناء. في تصميم فيلا خميس مشيط مثلاً، يربط درج خارجي منحني بين الجلسة المظللة والشرفة، فتتنقل العائلة بين المستويين من دون المرور داخل البيت. بعد الاتفاق على الفكرة نحدّد نطاق مخططات التنفيذ وأتعابها.',
-            en: 'We review room positions, window orientation and how you reach the courtyard. In the Khamis Mushait Villa design, for example, a curved outdoor stair connects the shaded terrace to the balcony so the family can move between floors from the courtyard. Once the concept feels right, we agree on the scope and fee for the drawings.'
+            ar: 'نراجع معك توزيع الغرف والفتحات وعلاقتها بالفناء. في تصميم فيلا خميس مشيط، يربط درج خارجي بين الجلسة المظللة والشرفة لتتنقل العائلة بين المستويين من الفناء. نختبر معك مثل هذه القرارات في التصوّر، ونراجع ما يستحق مساحة أو تفاصيل أكثر بحسب أولوياتك وميزانيتك قبل الاتفاق على المخططات وأتعابها.',
+            en: 'We review room layouts, windows and access to the courtyard. In the Khamis Mushait Villa design, an outdoor stair connects the sheltered terrace and balcony so the family can move between levels from the courtyard. We review choices like these with you at concept stage and decide where extra space or detail is worth it for your family and budget before agreeing on the drawings and fee.'
           }
         }
       ],
@@ -515,11 +524,95 @@ const site = {
         {
           q: { ar: 'هل يمكن العمل إذا كنت خارج جدة؟', en: 'Can we work together if I’m outside Jeddah?' },
           a: { ar: 'بالتأكيد. نخدم عملاء السعودية والخليج عن بُعد عبر مكالمات الفيديو ومشاركة المخططات بنفس الوضوح.', en: 'Absolutely. We serve clients across Saudi Arabia and the Gulf remotely via video calls and shared drawings, with the same clarity.' }
+        },
+        {
+          q: { ar: 'كم يستغرق تصميم الفيلا؟', en: 'How long does it take to design a villa?' },
+          a: { ar: 'تعتمد مدة التصميم على حجم الفيلا، والمخططات التي تحتاجها، ووقت مراجعة القرارات والتنسيق مع المختصين. بعد التصوّر المبدئي المجاني نتفق معك على المراحل والمدة المتوقعة قبل بدء العمل المدفوع.', en: 'The design timeline depends on the size of the villa, the drawings you need, and the time for reviews and coordination with specialists. After the free preliminary concept, we agree on the stages and expected timeline before paid work starts.' }
         }
       ],
-      related: ['luxury-villa-design-jeddah', 'modern-villa-design-jeddah', 'obhur-villa-design', 'modern-hijazi-villa-design'],
+      related: ['villa-interior-design-jeddah', 'luxury-villa-design-jeddah', 'modern-villa-design-jeddah', 'obhur-villa-design', 'modern-hijazi-villa-design'],
       relatedProjects: ['montashiri-villa', 'khamis-mushait-villa'],
       image: { src: '/assets/projects/montashiri-villa/cover.webp', w: 1536, h: 960, alt: { ar: 'فيلا حجرية حديثة في جدة بشرفات مزروعة', en: 'Modern stone villa in Jeddah with planted terraces' } }
+    },
+    {
+      slug: 'villa-interior-design-jeddah',
+      label: { ar: 'تصميم داخلي للفلل في جدة', en: 'Villa interior design in Jeddah' },
+      summary: {
+        ar: 'توزيع الأثاث والإضاءة واختيار المواد والتشطيبات للغرف التي تهمّك، بحسب استخدام عائلتك وميزانيتك.',
+        en: 'Furniture layouts, lighting and finishes for the rooms you use most, guided by your priorities and budget.'
+      },
+      seoTitle: { ar: 'تصميم داخلي للفلل في جدة | WB Studio', en: 'Villa Interior Design in Jeddah | WB Studio' },
+      seoDesc: {
+        ar: 'تصميم داخلي للفلل في جدة مع وائل بو سماعيل. ناقش توزيع الأثاث والإضاءة والمواد للمجلس أو الصالة أو المطبخ، وابدأ بمكالمة مجانية.',
+        en: 'Design your villa interiors in Jeddah with Wael Bousmael. Discuss furniture layouts, lighting and finishes for your priority rooms on a free call.'
+      },
+      eyebrow: { ar: 'التصميم الداخلي السكني', en: 'Residential interiors' },
+      h1: { ar: 'تصميم داخلي للفلل في جدة', en: 'Villa interior design in Jeddah' },
+      intro: {
+        ar: 'سواء كان لديك مخطط للفيلا أو بيت قائم، نبدأ من طريقة استخدامك للغرف التي تريد تصميمها. يراجع وائل بو سماعيل معك توزيع الأثاث والإضاءة والمواد بما يناسب ذوقك وميزانيتك والوقت المتاح للمشروع.',
+        en: 'Whether you have a villa plan or an existing home, we start with how you use the rooms you want designed. Wael Bousmael reviews furniture layouts, lighting and materials with you, guided by your taste, budget and timeline.'
+      },
+      sections: [
+        {
+          heading: { ar: 'نبدأ بتوزيع الأثاث', en: 'Start with the furniture layout' },
+          body: {
+            ar: 'في المجلس نراجع عدد الضيوف وأماكن جلوسهم والمسافة التي يحتاجونها للمرور. وفي الصالة نضع الأثاث على المخطط لنرى كيف تتحرك العائلة بين الجلسة والأبواب قبل اختيار الإضاءة والتشطيبات.',
+            en: 'In the majlis, we look at how many people you host, where they sit, and how they move through the room. In the family room, we place the furniture on the plan to check the routes between seating and doors before choosing lighting and finishes.'
+          }
+        },
+        {
+          heading: { ar: 'المعيشة والمطبخ في فيلا المنتشري', en: 'Living room and kitchen at Montashiri Villa' },
+          example: {
+            project: 'montashiri-villa',
+            images: ['gallery-01.webp'],
+            link: { ar: 'شاهد تصميم فيلا المنتشري في أبحر', en: 'Explore the Montashiri Villa design in Obhur' }
+          },
+          body: {
+            ar: 'في تصميم فيلا المنتشري بأبحر، تواجه جلسة العائلة فناءً مزروعاً عبر واجهة زجاجية بارتفاع طابقين. وفي تصور المطبخ أعلاه تصطف أربعة مقاعد على جانب الجزيرة ويطل الباب الزجاجي على الزرع. لكل غرفة طريقة جلوس وإطلالة تناسب استخدامها.',
+            en: 'In the Montashiri Villa design in Obhur, the family seating faces a planted courtyard through double-height glazing. In the kitchen rendering above, four seats line the island and the glazed door looks onto planting. Each room arranges the seating and view for a different use.'
+          }
+        },
+        {
+          heading: { ar: 'ما الذي يشمله عرض التصميم؟', en: 'What does the design proposal cover?' },
+          body: {
+            ar: 'بعد مراجعة التصوّر المبدئي المجاني، نحدد معك الغرف التي تحتاج إلى تصميم ومستوى التفاصيل لكل غرفة. قد يشمل العرض مخططات توزيع الأثاث واختيارات المواد ورسومات التفاصيل بحسب النطاق المتفق عليه. نبيّن أتعاب التصميم في العرض، ويسعّر الموردون والمقاولون التوريد والتنفيذ.',
+            en: 'After you review the free preliminary concept, we agree on the rooms and the level of detail each needs. The proposal can include furniture layouts, material selections and detail drawings, depending on the agreed scope. The studio quotes the design fee. Suppliers and contractors price supply and installation.'
+          }
+        }
+      ],
+      serviceType: 'Villa interior design',
+      faq: [
+        {
+          q: { ar: 'ما الذي أرسله قبل أول مكالمة؟', en: 'What should I share before the first call?' },
+          a: {
+            ar: 'أرسل مخطط الفيلا إن توفر، وصور الغرف القائمة إذا كانت الفيلا جاهزة، وأخبرنا بالغرف التي تريد أن تبدأ بها. تساعدنا صور الأساليب التي تعجبك والميزانية التقريبية والوقت المتاح على فهم أولوياتك.',
+            en: 'Share a floor plan if you have one, photos of existing rooms, and the rooms you want to start with. Examples of styles you like, an approximate budget and your timeline help us understand your priorities.'
+          }
+        },
+        {
+          q: { ar: 'كم تكلفة التصميم الداخلي للفيلا؟', en: 'How much does villa interior design cost?' },
+          a: {
+            ar: 'تتحدد أتعاب التصميم بحسب عدد الغرف ومساحتها والمخططات والتفاصيل المطلوبة. نبدأ بمكالمة مجانية وتصور مبدئي مجاني، ثم نتفق على النطاق والأتعاب بعد أن يناسبك التوجّه.',
+            en: 'Design fees depend on the rooms, their size and the drawings and details you need. We begin with a free call and preliminary concept, then agree on the scope and fee once the direction suits you.'
+          }
+        },
+        {
+          q: { ar: 'هل تقدّمون التصميم الداخلي خارج جدة؟', en: 'Can we work together outside Jeddah?' },
+          a: {
+            ar: 'نعم، نراجع المخططات وصور الغرف معك في مكالمات فيديو، ونشارك مقترحات التصميم أثناء العمل عن بُعد داخل السعودية والخليج.',
+            en: 'Yes. For projects elsewhere in Saudi Arabia and the Gulf, we review plans and room photos with you on video calls and share the design proposals remotely.'
+          }
+        }
+      ],
+      related: ['villa-design-jeddah', 'villa-renovation-design-jeddah', 'luxury-villa-design-jeddah'],
+      relatedProjects: ['montashiri-villa'],
+      image: {
+        src: '/assets/projects/montashiri-villa/gallery-02.webp', w: 1448, h: 1086,
+        alt: {
+          ar: 'تصوّر لمطبخ فيلا المنتشري في أبحر، مع أربعة مقاعد عند الجزيرة وباب زجاجي يطلّ على الزرع',
+          en: 'Proposed kitchen at Montashiri Villa in Obhur, with four island seats and a glazed door onto planting'
+        }
+      }
     },
     {
       slug: 'villa-renovation-design-jeddah',
@@ -586,7 +679,7 @@ const site = {
           a: { ar: 'نعم، بشرط توفير رفع دقيق للمبنى وصور ومعلومات موثوقة عن الموقع. نخدم عملاء السعودية والخليج عن بُعد، مع ترتيب الزيارات عند الحاجة وباتفاق منفصل.', en: 'Yes, provided there is an accurate building survey and reliable site information. We serve clients across Saudi Arabia and the Gulf remotely, with site visits arranged separately when needed.' }
         }
       ],
-      related: ['villa-design-jeddah', 'modern-villa-design-jeddah'],
+      related: ['villa-design-jeddah', 'villa-interior-design-jeddah', 'modern-villa-design-jeddah'],
       relatedProjects: ['private-villa-renovation-chouf'],
       image: {
         src: '/assets/projects/private-villa-renovation-chouf/cover.webp',
@@ -895,7 +988,7 @@ const site = {
           }
         }
       ],
-      related: ['villa-design-jeddah', 'luxury-villa-design-jeddah']
+      related: ['villa-design-jeddah', 'villa-interior-design-jeddah', 'luxury-villa-design-jeddah']
     },
     {
       slug: 'villa-design-cost-jeddah',

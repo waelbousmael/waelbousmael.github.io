@@ -300,6 +300,7 @@ function businessGraph(lang) {
     { '@type': 'Person', '@id': `${d}/#wael`, name: site.author.name.en,
       jobTitle: t(site.about.name, lang).split('—').pop().trim(),
       description: t(site.about.bio, lang), url: absUrl(lang, '/about/'),
+      sameAs: [site.author.linkedin],
       worksFor: { '@id': `${d}/#organization` } }
   ];
   const desc = lang === 'ar'
@@ -347,7 +348,7 @@ function businessGraph(lang) {
         ? 'معماري ومنسق BIM بخبرة تتجاوز 12 عامًا في تصميم الفلل السكنية الفاخرة، من الفكرة الأولى حتى مخططات التنفيذ.'
         : 'Architect and BIM coordinator with 12+ years of experience in luxury residential villas, from first concept to construction documentation.',
       knowsAbout: ['Architecture', 'Villa design', 'BIM coordination', 'Residential design'],
-      worksFor: { '@id': `${d}/#business` }, url: absUrl(lang, '/about/')
+      worksFor: { '@id': `${d}/#business` }, url: absUrl(lang, '/about/'), sameAs: [site.author.linkedin]
     }
   ];
 }
@@ -774,6 +775,7 @@ ${header(lang, 'about')}
       <div class="flow">
         <h2 class="display">${esc(t(a.name, lang))}</h2>
         <p>${esc(t(a.bio, lang))}</p>
+        <p><a class="text-link" href="${esc(site.author.linkedin)}">${esc(t(a.linkedinLabel, lang))}</a></p>
         <h3>${esc(t(a.practiceTitle, lang))}</h3>
         <p>${esc(t(a.practiceText, lang))}</p>
       </div>
