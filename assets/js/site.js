@@ -122,7 +122,7 @@
   const consentKey = 'wb_measurement_consent';
   const visitKey = 'wb_measurement_visit';
   const pages = ['home', 'luxury_villa', 'service', 'project', 'guide', 'contact', 'other'];
-  const channels = ['organic_search', 'paid_search', 'social', 'referral', 'direct', 'unknown'];
+  const channels = ['organic_search', 'paid_search', 'social', 'chatgpt', 'referral', 'direct', 'unknown'];
   const market = document.documentElement.lang;
   const page = pages.includes(panel.dataset.pageGroup) ? panel.dataset.pageGroup : 'other';
   if (!['en', 'ar', 'de'].includes(market)) return;
@@ -148,7 +148,8 @@
   }
 
   function entryChannel() {
-    const medium = new URL(window.location.href).searchParams.get('utm_medium')?.trim().toLowerCase();
+    const params = new URL(window.location.href).searchParams;
+    const medium = params.get('utm_medium')?.trim().toLowerCase();
     const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
     if (host && host.replace(/^www\./, '') === window.location.hostname.replace(/^www\./, '')) return null;
 
@@ -156,6 +157,7 @@
     if (['social', 'social-media', 'organic_social', 'paid_social', 'social_network'].includes(medium)) return 'social';
     if (['cpc', 'ppc', 'paid_search', 'paidsearch', 'sem'].includes(medium)) return socialHost ? 'social' : 'paid_search';
     if (['organic', 'organic_search'].includes(medium)) return 'organic_search';
+    if (host === 'chatgpt.com' || host === 'chat.openai.com' || (!host && params.get('utm_source') === 'chatgpt.com')) return 'chatgpt';
     if (medium === 'referral') return 'referral';
     if (socialHost) return 'social';
     const searchHost = /^(?:(?:www|images|lens)\.)?google\.(?:com|[a-z]{2}|(?:com|co)\.[a-z]{2})$/.test(host) ||

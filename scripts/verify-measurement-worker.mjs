@@ -46,7 +46,8 @@ test('discards opt-outs, malformed, identifying, oversized and out-of-scope payl
   }
   for (const invalid of [null, [], 'bad JSON', { ...base, email: 'example@example.org' },
     { ...base, market: null }, { ...base, event: 'unknown' }, { ...base, entry: '/work/' },
-    { ...base, channel: 'google.com' }, { ...base, page: undefined }, { ...base, budget: 'under_1m' },
+    { ...base, channel: 'google.com' }, { ...base, channel: 'chatgpt.com' },
+    { ...base, page: undefined }, { ...base, budget: 'under_1m' },
     { ...base, event: 'inquiry_sent', market: 'de', budget: 'over_4m' }]) {
     assert.equal((await worker.fetch(request(invalid), db)).status, 400);
   }
@@ -66,7 +67,7 @@ test('stores coarse categories and atomically aggregates daily counts and 30-day
   await send({ ...base, event: 'inquiry_sent', page: 'contact', budget: '2m_4m' }, 'SA');
   await send({ ...base, event: 'phone_click' }, 'DE');
   await send({ ...base, event: 'email_click' }, 'XX', { 'CF-IPCountry': 'SA' });
-  await send({ ...base, event: 'whatsapp_click' }, undefined);
+  await send({ ...base, channel: 'chatgpt', event: 'whatsapp_click' }, undefined);
   assert.ok(db.writes.every(({ args }) => !args.includes('must-never-be-stored')));
 
   // Use the standard-library SQLite shipped with the site's Python verification runtime.
@@ -83,6 +84,7 @@ assert db.execute("SELECT distinct date FROM daily_counts").fetchall() == [db.ex
 assert db.execute("SELECT country_group, sum(n) FROM daily_counts GROUP BY country_group ORDER BY country_group").fetchall() == [('SA', 3), ('other', 1), ('unknown', 2)]
 db.execute("INSERT INTO daily_counts SELECT date('now', '+3 hours', '-30 days'),event,market,channel,entry,page,budget,country_group,15 FROM daily_counts WHERE event='inquiry_sent'")
 assert db.execute("SELECT page_views, inquiries FROM source_funnel_30d WHERE country_group='SA'").fetchall() == [(2, 1)]
+assert db.execute("SELECT whatsapp_clicks FROM source_funnel_30d WHERE channel='chatgpt'").fetchall() == [(1,)]
 assert db.execute("SELECT budget, inquiries FROM inquiry_budgets_30d").fetchall() == [('2m_4m', 1)]
 `;
   const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', script], {

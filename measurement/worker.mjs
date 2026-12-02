@@ -4,7 +4,7 @@ const pageTypes = ['luxury_villa', 'service', 'project', 'guide', 'contact', 'ho
 const dimensions = {
   event: ['page_view', 'whatsapp_click', 'phone_click', 'email_click', 'inquiry_sent'],
   market: ['en', 'ar', 'de'],
-  channel: ['organic_search', 'paid_search', 'social', 'referral', 'direct', 'unknown'],
+  channel: ['organic_search', 'paid_search', 'social', 'chatgpt', 'referral', 'direct', 'unknown'],
   entry: pageTypes,
   page: pageTypes,
   budget: ['none', 'undeclared', 'under_1m', '1m_2m', '2m_4m', 'over_4m']

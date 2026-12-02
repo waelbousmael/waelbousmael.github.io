@@ -134,6 +134,21 @@ test('same-tab attribution reaches contact actions without contact data', () => 
   assert.equal(b.session.getItem(visitKey), null);
 });
 
+test('an opted-in ChatGPT visit keeps its aggregate category on the contact page', () => {
+  const landing = browser({ page: 'project', query: '?utm_source=chatgpt.com&private=ignored' });
+  assert.deepEqual(landing.requests, []);
+  assert.equal(landing.session.getItem(visitKey), null);
+  landing.allow.fire('click');
+  assert.deepEqual(JSON.parse(landing.session.getItem(visitKey)), { channel: 'chatgpt', entry: 'project' });
+
+  const contact = browser({ page: 'contact', referrer: 'https://wbstudio.xyz/en/work/montashiri-villa/',
+    local: landing.local, session: landing.session });
+  contact.click('https://wa.me/1111?text=private');
+  assert.deepEqual(contact.requests.map(({ event, channel, entry }) => [event, channel, entry]), [
+    ['page_view', 'chatgpt', 'project'], ['whatsapp_click', 'chatgpt', 'project']
+  ]);
+});
+
 test('only bounded market, page and budget values can be sent', () => {
   for (const band of ['under_1m', '1m_2m', '2m_4m', 'over_4m', undefined, 'private budget text']) {
     const b = browser({ market: 'en', page: 'contact', band });
@@ -207,6 +222,15 @@ test('source classification never forwards a URL, UTM or referrer', () => {
     ['https://www.instagram.com/', '?utm_medium=cpc', 'social'],
     ['https://m.facebook.com/', '', 'social'], ['https://www.bing.com/search?q=test', '', 'organic_search'],
     ['https://google.com.private.example/', '', 'referral'], ['', '?utm_medium=private-value', 'unknown'],
+    ['', '?utm_source=chatgpt.com', 'chatgpt'],
+    ['https://chatgpt.com/c/private', '?utm_medium=referral', 'chatgpt'],
+    ['https://chat.openai.com/', '', 'chatgpt'],
+    ['https://chatgpt.com/', '?utm_medium=cpc', 'paid_search'],
+    ['https://chatgpt.com/', '?utm_medium=social', 'social'],
+    ['https://chatgpt.com/', '?utm_medium=organic', 'organic_search'],
+    ['https://chatgpt.com.example.org/', '?utm_source=chatgpt.com', 'referral'],
+    ['', '?utm_source=chatgpt.com.example.org', 'direct'],
+    ['https://wbstudio.xyz/ar/', '?utm_source=chatgpt.com', 'unknown'],
     ['https://wbstudio.xyz/ar/', '?utm_medium=cpc', 'unknown']
   ]) {
     const b = browser({ page: 'guide', referrer, query, blockStorage: true });

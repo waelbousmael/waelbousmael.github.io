@@ -152,6 +152,8 @@ Worker request logging is disabled. After opt-in the browser keeps only the
 source channel and entry-page category for the tab. An accepted Arabic or
 English inquiry can include the optional SAR project-budget band. Contact
 details continue to go to the studio through the normal inquiry form.
+ChatGPT link visits can appear under the `chatgpt` channel. The browser matches
+known referral signals and sends only the aggregate category.
 
 To redeploy a collector change, upload `worker.mjs` and `metadata.json` as
 the module and metadata parts of the Cloudflare Workers script upload for
