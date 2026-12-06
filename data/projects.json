@@ -3,7 +3,7 @@
   "projects": [
     {
       "slug": "khamis-mushait-villa",
-      "relatedService": { "saudi": "modern-villa-design-jeddah", "berlin": "hausplanung-berlin" },
+      "relatedService": { "saudi": ["modern-villa-design-jeddah", "luxury-villa-design-jeddah"], "berlin": "hausplanung-berlin" },
       "featured": true,
       "placeholder": false,
       "year": 2026,
@@ -161,7 +161,7 @@
     },
     {
       "slug": "montashiri-villa",
-      "relatedService": { "saudi": "obhur-villa-design", "berlin": "hausplanung-berlin" },
+      "relatedService": { "saudi": ["obhur-villa-design", "luxury-villa-design-jeddah"], "berlin": "hausplanung-berlin" },
       "relatedGuides": ["obhur-villa-design-considerations", "majlis-family-living-villa-floor-plan", "before-designing-private-villa"],
       "featured": true,
       "placeholder": false,

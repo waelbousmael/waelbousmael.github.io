@@ -489,6 +489,10 @@ const site = {
       sections: [
         {
           heading: { ar: 'مداخل العائلة والضيوف', en: 'Family and guest entrances' },
+          serviceLink: {
+            path: '/luxury-villa-design-jeddah/',
+            label: { ar: 'شاهد كيف تتوزّع مساحات العائلة والضيافة في تصميم فيلا فاخرة بأبحر.', en: 'See how a luxury villa in Obhur makes room for family and guests.' }
+          },
           body: {
             ar: 'نحدّد على المخطط كيف يصل الضيف إلى المجلس ودورة المياه، وأين تمرّ العائلة بين غرف المعيشة والمطبخ والفناء. عندها يسهل أن تقرر أين تحتاج إلى مدخل مستقل وأي الغرف تفضّل أن تتصل ببعضها.',
             en: 'On the plan, we trace a guest’s route to the majlis and bathroom alongside the family’s routes between the kitchen, living rooms and courtyard. You can then decide where a separate entrance matters and which rooms should open into each other.'
@@ -674,7 +678,7 @@ const site = {
           a: { ar: 'نعم. يمكنك تحديد الغرف التي تهمّك، مثل المجلس والصالة والمطبخ، لنوضح ما يشمله العرض من توزيع للأثاث والإضاءة واختيارات المواد.', en: 'Yes. Tell us which rooms matter to you, such as the majlis, family room and kitchen, so we can specify the furniture layouts, lighting and material selections in the proposal.' }
         }
       ],
-      related: ['villa-design-jeddah', 'villa-interior-design-jeddah'],
+      related: ['villa-design-jeddah', 'villa-interior-design-jeddah', 'luxury-villa-design-jeddah'],
       relatedProjects: ['khamis-mushait-villa', 'montashiri-villa'],
       image: {
         src: '/assets/projects/khamis-mushait-villa/cover.webp', w: 1504, h: 940,
@@ -759,19 +763,19 @@ const site = {
       slug: 'luxury-villa-design-jeddah',
       label: { ar: 'تصميم فلل فاخرة في جدة', en: 'Luxury villa design in Jeddah' },
       summary: {
-        ar: 'تصميم المجلس والسفرة وتراس الضيافة حول عدد من تستقبلهم وما ترغب في إبقائه خاصاً بالعائلة.',
-        en: 'Plan the majlis, dining room and terrace around the people you host and the rooms you keep for family.'
+        ar: 'خطّط لمجلس الضيوف وصالة العائلة مع وائل بو سماعيل، وحدّد معه الغرف التي تريد تفصيلها في مخططات التنفيذ.',
+        en: 'Plan the majlis and family rooms with Wael Bousmael, then choose which interiors to develop in the construction drawings.'
       },
-      seoTitle: { ar: 'تصميم فلل فاخرة في جدة | مجالس وضيافة عائلية — WB Studio', en: 'Luxury Villa Architect in Jeddah | Private Residences — WB Studio' },
+      seoTitle: { ar: 'تصميم فلل فاخرة في جدة مع المعماري وائل بو سماعيل | WB Studio', en: 'Luxury Villa Architect in Jeddah | Wael Bousmael, WB Studio' },
       seoDesc: {
-        ar: 'خطّط لمجلس الضيوف وصالة العائلة وتراس فيلتك مع المعماري وائل بو سماعيل. شاهد تصاميم من أبحر وخميس مشيط وابدأ بمكالمة مجانية عن أرضك.',
-        en: 'Design a private villa with Wael Bousmael. Explore family interiors in Obhur and a terrace lighting study in Khamis Mushait, then discuss your plot on a free call.'
+        ar: 'شاهد تصميم فيلا عائلية في أبحر وناقش أرضك مع وائل بو سماعيل في مكالمة مجانية. راجع التصوّر المبدئي مجاناً قبل الاتفاق على المخططات والتفاصيل الداخلية والأتعاب.',
+        en: 'Explore a family villa in Obhur and discuss your Jeddah plot with architect Wael Bousmael. Review a free preliminary concept before agreeing on drawings and fees.'
       },
       eyebrow: { ar: 'وائل بو سماعيل · معماري', en: 'Wael Bousmael · Architect' },
       h1: { ar: 'تصميم فلل عائلية فاخرة في جدة', en: 'Luxury villa design for families in Jeddah' },
       intro: {
-        ar: 'حين يجتمع الأهل على العشاء، هل تفتح السفرة على المجلس والتراس، أم تفضّل أن يبقى الفناء للعائلة؟ في مكالمتك الأولى مع وائل بو سماعيل، نرسم ملامح البيت من تفاصيل كهذه ومن طبيعة أرضك. نبدأ بمكالمة مجانية، ثم نراجع معك تصوراً مبدئياً مجانياً، ونتفق على المخططات والأتعاب عندما يناسبك التوجّه.',
-        en: 'When the extended family comes for dinner, should the dining room open to the majlis and terrace, or should the courtyard stay private? Your first conversation with architect Wael Bousmael starts with your plot and the way you host. The call and preliminary concept are free. Once the direction suits you, we agree on the drawings and fee.'
+        ar: 'حين يجتمع الأهل على العشاء، هل تفتح السفرة على المجلس والتراس، أم تفضّل أن يبقى الفناء للعائلة؟ وائل بو سماعيل معماري ومنسّق BIM بخبرة تتجاوز 12 عاماً في تصميم الفلل. تناقش معه أرضك وطريقة عيش عائلتك في مكالمة مجانية، ثم تراجع معه تصوّراً مبدئياً مجانياً. عندما يناسبك التوجّه، تتّفقان على المخططات والمدة والأتعاب قبل بدء العمل المدفوع.',
+        en: 'When the extended family comes for dinner, should the dining room open to the majlis and terrace, or should the courtyard stay private? Wael Bousmael, an architect and BIM coordinator with over 12 years in residential design, reviews your plot and priorities with you on a free call. You review a free preliminary concept together, then agree on the drawings, design schedule and fee before paid work begins.'
       },
       sections: [
         {
@@ -797,6 +801,18 @@ const site = {
             images: ['gallery-01.webp', 'gallery-02.webp'],
             link: { ar: 'استكشف مدخل فيلا خميس مشيط كما يبدو نهاراً ومساءً', en: 'Explore the Khamis Mushait Villa entrance by day and at night' }
           }
+        },
+        {
+          heading: { ar: 'ما الذي توضّحه مخططات الفيلا؟', en: 'What can you see in the construction drawings?' },
+          body: {
+            ar: 'في فيلا عاليه بلبنان، يبيّن المقطع المرسوم عام 2024 كيف تتدرّج طوابق البيت مع انحدار الأرض. وفي صورة الموقع من أكتوبر 2026، ترى فتحة صالة المعيشة والإطلالة على الأشجار قبل تركيب الزجاج. عند تكليف وائل بتصميم فيلتك، اتّفق معه على المقاطع اللازمة لفهم المناسيب وأيّ تفاصيل داخلية سيحتاجها المقاول لتسعير العمل.',
+            en: 'At the hillside villa in Aley, Lebanon, the 2024 section shows how the floors step down the slope. In the October 2026 site photograph you can see the view towards the trees through the living room opening, before the glass goes in. When commissioning your own villa, agree with Wael which sections will explain the levels and which interior details your contractor will need to price the work.'
+          },
+          example: {
+            project: 'hillside-villa-aley',
+            images: ['gallery-07.webp', 'gallery-03.webp'],
+            link: { ar: 'شاهد مخططات فيلا عاليه وصورها أثناء التنفيذ', en: 'View the drawings and construction photographs from Aley' }
+          }
         }
       ],
       serviceType: 'Luxury villa design',
@@ -814,7 +830,7 @@ const site = {
           a: { ar: 'في المكالمة الأولى نناقش ما خصّصته للبناء والتشطيبات، والغرف التي تودّ أن تعطيها الأولوية. بعد مراجعة التصوّر المجاني نبيّن أتعاب التصميم وما تشمله من مخططات حتى تتمكن من فصلها عن المبالغ المخصّصة للمقاول والمورّدين.', en: 'On the first call we discuss your allowance for construction and finishes and the rooms you want to prioritise. After you review the free concept, the proposal identifies the design fee and its drawings so you can budget separately for the contractor and suppliers.' }
         }
       ],
-      related: ['villa-design-jeddah', 'modern-villa-design-jeddah', 'obhur-villa-design', 'modern-hijazi-villa-design'],
+      related: ['villa-interior-design-jeddah', 'remote-villa-design-saudi-arabia', 'obhur-villa-design'],
       relatedProjects: ['montashiri-villa', 'khamis-mushait-villa'],
       image: { src: '/assets/projects/montashiri-villa/gallery-01.webp', w: 1672, h: 941, alt: { ar: 'تصوّر لصالة عائلية بارتفاع طابقين تطلّ على فناء مزروع في فيلا المنتشري بأبحر', en: 'Proposed double-height family living room facing a planted courtyard at Montashiri Villa in Obhur, Jeddah' } }
     },

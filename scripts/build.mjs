@@ -608,9 +608,16 @@ function renderProject(p, lang) {
   const available = projectsFor(lang);
   const idx = available.indexOf(p);
   const next = available[(idx + 1) % available.length];
-  const serviceSlug = p.relatedService?.[lang === 'de' ? 'berlin' : 'saudi'];
-  const relatedService = landingsFor(lang).find((entry) => entry.slug === serviceSlug);
-  if (serviceSlug && !relatedService) throw new Error(`Unknown service ${serviceSlug} for ${p.slug} (${lang})`);
+  const serviceSelection = p.relatedService?.[lang === 'de' ? 'berlin' : 'saudi'] ?? [];
+  const serviceSlugs = Array.isArray(serviceSelection) ? serviceSelection : [serviceSelection];
+  const serviceLinks = serviceSlugs.map((slug) => {
+    const service = landingsFor(lang).find((entry) => entry.slug === slug);
+    if (!service) throw new Error(`Unknown service ${slug} for ${p.slug} (${lang})`);
+    return `<a class="project-service-link text-link" href="${langPath(lang, `/${slug}/`)}">${esc(t(service.label, lang))} ${arrow(lang)}</a>`;
+  });
+  const relatedServices = serviceLinks.length > 1
+    ? `<div class="cta-row">${serviceLinks.join('\n            ')}</div>`
+    : serviceLinks[0];
   const metaTitle = `${t(p.title, lang)} | ${t(p.location, lang)} — ${site.brand}`;
   const headerMeta = p.leadWithThesis
     ? [t(p.location, lang), t(p.status, lang)]
@@ -682,8 +689,8 @@ ${header(lang, 'work')}
       <div class="wrap project-intro-grid">
         <div class="project-story flow">${p.leadWithThesis ? '' : `
           <p class="thesis">${esc(t(p.thesis, lang))}</p>`}
-          ${p.body.map((para) => `<p>${esc(t(para, lang))}</p>`).join('\n          ')}${relatedService ? `
-          <a class="project-service-link text-link" href="${langPath(lang, `/${relatedService.slug}/`)}">${esc(t(relatedService.label, lang))} ${arrow(lang)}</a>` : ''}
+          ${p.body.map((para) => `<p>${esc(t(para, lang))}</p>`).join('\n          ')}${relatedServices ? `
+          ${relatedServices}` : ''}
         </div>
         <dl class="details">
           ${details.map(([l, v]) => `<div class="details-row"><dt>${esc(t(l, lang))}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
@@ -1002,7 +1009,12 @@ function exampleImages(example) {
 function renderLandingSection(section, lang) {
   const example = section.example;
   const heading = `<h2 class="display">${esc(t(section.heading, lang))}</h2>`;
-  const body = `<p>${esc(t(section.body, lang))}</p>`;
+  const link = section.serviceLink;
+  const paragraph = `<p>${esc(t(section.body, lang))}</p>`;
+  const body = link ? `<div class="flow">
+          ${paragraph}
+          <a class="text-link" href="${langPath(lang, link.path)}">${esc(t(link.label, lang))}</a>
+        </div>` : paragraph;
   if (!example) return `<section class="landing-section-row">
         ${heading}
         ${body}

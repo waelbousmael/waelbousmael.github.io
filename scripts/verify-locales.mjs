@@ -40,6 +40,24 @@ test('German journey and Berlin services are complete and retain local intent', 
   assert.ok(!urls.some((u) => /^\/de\/(?:villa-|obhur-|modern-|luxury-)/.test(u)));
 });
 
+test('Saudi villa case studies link to their local services in each language', () => {
+  const projects = [
+    ['montashiri-villa', 'obhur-villa-design'],
+    ['khamis-mushait-villa', 'modern-villa-design-jeddah']
+  ];
+  for (const [project, firstService] of projects) {
+    for (const [url, expected] of [
+      [`/work/${project}/`, [`/${firstService}/`, '/luxury-villa-design-jeddah/']],
+      [`/en/work/${project}/`, [`/en/${firstService}/`, '/en/luxury-villa-design-jeddah/']],
+      [`/de/projekte/${project}/`, ['/de/hausplanung-berlin/']]
+    ]) {
+      const links = [...read(url).matchAll(/<a\b[^>]*>/g)].map(([tag]) => attrs(tag));
+      const services = links.filter((a) => a.class?.split(/\s+/).includes('project-service-link'));
+      assert.deepEqual(services.map((a) => a.href), expected, url);
+    }
+  }
+});
+
 test('language alternates resolve, identify their language, and link back', () => {
   for (const url of urls) {
     const html = read(url);

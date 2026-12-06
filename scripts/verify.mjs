@@ -567,24 +567,23 @@ const assertProjectPage = (page, project, projectIndex, lang, prefix, label, por
     has(descriptions[0].inner, htmlEscape(value), `${pageLabel} detail row ${detailIndex + 1} must retain its data-derived value`);
   });
   const relatedServiceLinks = elements(intro.inner, { classes: 'project-service-link', tag: 'a' });
-  const serviceSlug = project.relatedService?.saudi;
-  if (serviceSlug) {
+  const selection = project.relatedService?.saudi ?? [];
+  const serviceSlugs = Array.isArray(selection) ? selection : [selection];
+  assert.equal(relatedServiceLinks.length, serviceSlugs.length, `${pageLabel} must show every selected service once`);
+  serviceSlugs.forEach((serviceSlug, index) => {
     const service = site.landings.find((entry) => entry.slug === serviceSlug);
     assert.ok(service, `${pageLabel} must reference a published service`);
-    assert.equal(relatedServiceLinks.length, 1, `${pageLabel} must render one related service link`);
     assert.equal(
-      attribute(relatedServiceLinks[0], 'href', `${pageLabel} related service link must have an href`),
+      attribute(relatedServiceLinks[index], 'href', `${pageLabel} related service link must have an href`),
       `${prefix}/${serviceSlug}/`,
       `${pageLabel} related service link must use the localized service path`
     );
     assert.equal(
-      relatedServiceLinks[0].inner.trim(),
+      relatedServiceLinks[index].inner.trim(),
       `${htmlEscape(service.label[lang])} ${lang === 'ar' ? '←' : '→'}`,
       `${pageLabel} related service link must retain its localized label and arrow`
     );
-  } else {
-    assert.equal(relatedServiceLinks.length, 0, `${pageLabel} must not add an unrelated service link`);
-  }
+  });
 
   const gallery = elementWithClasses(page, 'gallery', `${pageLabel} must retain its gallery`);
   const gallerySections = elements(page, { tag: 'section' }).filter((section) =>
@@ -701,6 +700,12 @@ const assertLandingPage = (page, landing, lang, prefix, label) => {
     const paragraph = elements(sections[index].inner, { tag: 'p' })[0];
     assert.ok(paragraph, `${label} content row ${index + 1} must retain its paragraph`);
     assert.equal(paragraph.inner.trim(), htmlEscape(section.body[lang]), `${label} content row ${index + 1} must retain its body text`);
+    if (section.serviceLink) {
+      const link = elements(sections[index].inner, { tag: 'a' })
+        .find((entry) => entry.inner.trim() === htmlEscape(section.serviceLink.label[lang]));
+      assert.ok(link, `${label} content row ${index + 1} must show its localized service link`);
+      assert.equal(attribute(link, 'href'), prefix + section.serviceLink.path);
+    }
   });
   landing.faq.forEach((item) => {
     has(page, htmlEscape(item.q[lang]), `${label} must retain every FAQ question`);
