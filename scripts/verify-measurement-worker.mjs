@@ -92,3 +92,36 @@ assert db.execute("SELECT budget, inquiries FROM inquiry_budgets_30d").fetchall(
   });
   assert.equal(result.status, 0, result.error?.message || result.stderr);
 });
+
+test('aggregates bounded performance bands only for Saudi connections', async () => {
+  const db = database();
+  const sample = { event: 'performance', market: 'ar', page: 'home', metric: 'lcp', band: 'poor' };
+  for (const country of ['DE', 'XX', undefined, 'SA', 'SA']) {
+    const req = request(sample);
+    Object.defineProperty(req, 'cf', { value: { country } });
+    assert.equal((await worker.fetch(req, db)).status, 204);
+  }
+  assert.equal(db.writes.length, 2);
+  assert.deepEqual(db.writes[0].args, ['ar', 'home', 'lcp', 'poor']);
+  for (const invalid of [
+    { ...sample, url: '/private' }, { ...sample, value: 4400 },
+    { ...sample, page: '/private' }, { ...sample, band: '4400' },
+    { ...sample, metric: 'other' }
+  ]) {
+    assert.equal((await worker.fetch(request(invalid), db)).status, 400);
+  }
+  const schema = readFileSync(new URL('../measurement/schema.sql', import.meta.url), 'utf8');
+  const script = `
+import json, sqlite3, sys
+data = json.load(sys.stdin)
+db = sqlite3.connect(':memory:')
+db.executescript(data['schema'])
+for write in data['writes']:
+    db.execute(write['sql'], write['args'])
+assert db.execute("SELECT market, page, metric, band, n FROM saudi_performance_counts").fetchall() == [('ar', 'home', 'lcp', 'poor', 2)]
+`;
+  const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', script], {
+    input: JSON.stringify({ schema, writes: db.writes }), encoding: 'utf8'
+  });
+  assert.equal(result.status, 0, result.error?.message || result.stderr);
+});

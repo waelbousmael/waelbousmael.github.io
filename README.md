@@ -173,6 +173,22 @@ report covers project estimates selected by the owner. Contact clicks count
 attempts to open a channel, and `inquiries` counts accepted form submissions.
 Visitors who decline, block measurement, or signal GPC/DNT are excluded.
 
+After renewed consent, the collector also counts Saudi page response times
+(TTFB) and largest-content rendering times (LCP) in three ranges. It stores
+only daily totals by metric, range, language and page category. It discards
+performance events from other countries and never stores exact timings.
+TTFB ranges are up to 0.8 s, over 0.8–1.8 s, and over 1.8 s. LCP ranges are
+up to 2.5 s, over 2.5–4 s, and over 4 s. LCP is counted when the page is
+hidden or left, so its sample size can differ from TTFB.
+
+```sql
+SELECT page, market, metric, band, SUM(n) AS measurements
+FROM saudi_performance_counts
+WHERE date >= date('now', '+3 hours', '-29 days')
+GROUP BY page, market, metric, band
+ORDER BY page, market, metric, band;
+```
+
 ## Multilingual SEO
 
 Each indexable page has a distinct title/description, its own canonical URL,

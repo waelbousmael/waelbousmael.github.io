@@ -10,6 +10,12 @@ const dimensions = {
   budget: ['none', 'undeclared', 'under_1m', '1m_2m', '2m_4m', 'over_4m']
 };
 const fields = Object.entries(dimensions);
+const performanceFields = ['event', 'market', 'page', 'metric', 'band'];
+const performanceIncrement = `
+  INSERT INTO saudi_performance_counts (date, market, page, metric, band, n)
+  VALUES (date('now', '+3 hours'), ?1, ?2, ?3, ?4, 1)
+  ON CONFLICT (date, market, page, metric, band)
+  DO UPDATE SET n = saudi_performance_counts.n + 1`;
 const increment = `
   INSERT INTO daily_counts (date, event, market, channel, entry, page, budget, country_group, n)
   VALUES (date('now', '+3 hours'), ?1, ?2, ?3, ?4, ?5, ?6, ?7, 1)
@@ -20,6 +26,13 @@ function validEvent(data) {
   if (!data || typeof data !== 'object' || Object.keys(data).length !== fields.length) return false;
   if (!fields.every(([key, allowed]) => Object.hasOwn(data, key) && allowed.includes(data[key]))) return false;
   return data.budget === 'none' || (data.event === 'inquiry_sent' && data.market !== 'de');
+}
+
+function validPerformance(data) {
+  return data && typeof data === 'object' && Object.keys(data).length === performanceFields.length &&
+    performanceFields.every((key) => Object.hasOwn(data, key)) && data.event === 'performance' &&
+    dimensions.market.includes(data.market) && pageTypes.includes(data.page) &&
+    ['ttfb', 'lcp'].includes(data.metric) && ['good', 'needs_improvement', 'poor'].includes(data.band);
 }
 
 function countryGroup(country) {
@@ -46,7 +59,7 @@ async function readEvent(request) {
     }
     const json = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, length));
     const data = JSON.parse(json);
-    return validEvent(data) ? { data } : { status: 400 };
+    return validEvent(data) || validPerformance(data) ? { data } : { status: 400 };
   } catch {
     return { status: 400 };
   } finally {
@@ -76,6 +89,15 @@ export default {
 
     const { data, status } = await readEvent(request);
     if (status) return reply(status, cors);
+    if (data.event === 'performance') {
+      if (request.cf?.country !== 'SA') return reply(204, cors);
+      try {
+        await env.COUNTS.prepare(performanceIncrement).bind(data.market, data.page, data.metric, data.band).run();
+      } catch {
+        return reply(503, cors);
+      }
+      return reply(204, cors);
+    }
     const { event, market, channel, entry, page, budget } = data;
     try {
       await env.COUNTS.prepare(increment).bind(event, market, channel, entry, page, budget, countryGroup(request.cf?.country)).run();

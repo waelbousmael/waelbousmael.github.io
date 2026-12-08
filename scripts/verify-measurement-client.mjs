@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const script = fs.readFileSync(new URL('../assets/js/site.js', import.meta.url), 'utf8');
 const contactScript = fs.readFileSync(new URL('../assets/js/contact.js', import.meta.url), 'utf8');
-const consentKey = 'wb_measurement_consent';
+const consentKey = 'wb_measurement_consent_v2';
 const visitKey = 'wb_measurement_visit';
 
 function storage() {
@@ -19,7 +19,7 @@ function storage() {
 
 function browser({
   market = 'en', page = 'service', referrer = '', query = '', band,
-  local = storage(), session = storage(), navigator = {}, blockStorage = false
+  local = storage(), session = storage(), navigator = {}, blockStorage = false, timing, lcp
 } = {}) {
   const requests = [];
   const listeners = () => {
@@ -56,6 +56,15 @@ function browser({
     ...listeners(), localStorage: local, sessionStorage: session, matchMedia: () => ({ matches: true }),
     location: new URL('https://wbstudio.xyz/en/example/' + query)
   };
+  if (timing !== undefined) {
+    window.performance = { getEntriesByType: () => [{ responseStart: timing }] };
+    window.PerformanceObserver = class {
+      constructor(callback) { this.callback = callback; }
+      observe() { this.callback({ getEntries: () => [{ startTime: lcp }] }); }
+      takeRecords() { return []; }
+      disconnect() {}
+    };
+  }
   if (blockStorage) {
     for (const key of ['localStorage', 'sessionStorage']) {
       Object.defineProperty(window, key, { get() { throw Error('blocked'); } });
@@ -69,7 +78,9 @@ function browser({
     assert.equal(options.keepalive, true);
     assert.equal(options.headers['Content-Type'], 'text/plain');
     const body = JSON.parse(options.body);
-    assert.deepEqual(Object.keys(body).sort(), ['event', 'market', 'channel', 'entry', 'page', 'budget'].sort());
+    assert.deepEqual(Object.keys(body).sort(), (body.event === 'performance'
+      ? ['event', 'market', 'page', 'metric', 'band']
+      : ['event', 'market', 'channel', 'entry', 'page', 'budget']).sort());
     requests.push(body);
     return Promise.resolve();
   };
@@ -80,6 +91,34 @@ function browser({
   }
   return { ...elements, click, document, requests, local, session, window, resetBudget() { band = undefined; } };
 }
+
+test('performance timing requires renewed consent and sends coarse bands once', () => {
+  const local = storage();
+  local.setItem('wb_measurement_consent', 'allow');
+  const b = browser({ local, market: 'ar', page: 'home', timing: 1801, lcp: 2500 });
+  assert.equal(b.dialog.hidden, false);
+  assert.deepEqual(b.requests, []);
+  b.allow.fire('click');
+  assert.deepEqual(b.requests.filter((r) => r.event === 'performance'), [
+    { event: 'performance', market: 'ar', page: 'home', metric: 'ttfb', band: 'poor' }
+  ]);
+  b.window.fire('pagehide');
+  b.window.fire('pagehide');
+  assert.deepEqual(b.requests.filter((r) => r.event === 'performance'), [
+    { event: 'performance', market: 'ar', page: 'home', metric: 'ttfb', band: 'poor' },
+    { event: 'performance', market: 'ar', page: 'home', metric: 'lcp', band: 'good' }
+  ]);
+  const revoked = browser({ timing: 800, lcp: 4001 });
+  revoked.allow.fire('click');
+  revoked.decline.fire('click');
+  revoked.window.fire('pagehide');
+  assert.deepEqual(revoked.requests.filter((r) => r.event === 'performance').map((r) => r.metric), ['ttfb']);
+  const refused = storage();
+  refused.setItem('wb_measurement_consent', 'decline');
+  const previousDecline = browser({ local: refused, timing: 100, lcp: 100 });
+  assert.equal(previousDecline.dialog.hidden, true);
+  assert.deepEqual(previousDecline.requests, []);
+});
 
 test('explicit consent controls collection, keyboard access and revocation', () => {
   const b = browser({ page: 'luxury_villa', referrer: 'https://images.google.com/search?private=secret' });

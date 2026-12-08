@@ -119,7 +119,8 @@
   const settings = panel.querySelector('[data-measurement-settings]');
   const allow = panel.querySelector('[data-measurement-allow]');
   const decline = panel.querySelector('[data-measurement-decline]');
-  const consentKey = 'wb_measurement_consent';
+  const consentKey = 'wb_measurement_consent_v2';
+  const previousConsentKey = 'wb_measurement_consent';
   const visitKey = 'wb_measurement_visit';
   const pages = ['home', 'luxury_villa', 'service', 'project', 'guide', 'contact', 'other'];
   const channels = ['organic_search', 'paid_search', 'social', 'chatgpt', 'referral', 'direct', 'unknown'];
@@ -185,6 +186,51 @@
   let consent;
   let visit;
   let viewSent = false;
+  let timingSent = false;
+  let lcpSent = false;
+  let largestPaint = 0;
+  let paintObserver;
+  function sendPerformance(metric, value) {
+    if (consent !== 'allow' || !Number.isFinite(value) || value <= 0) return;
+    const limits = metric === 'lcp' ? [2500, 4000] : [800, 1800];
+    const band = value <= limits[0] ? 'good' : value <= limits[1] ? 'needs_improvement' : 'poor';
+    fetch(endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ event: 'performance', market, page, metric, band }),
+      keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'
+    }).catch(() => {});
+  }
+
+  function startPerformance() {
+    if (!timingSent) {
+      const navigation = window.performance?.getEntriesByType('navigation')[0];
+      if (navigation?.responseStart > 0) {
+        sendPerformance('ttfb', navigation.responseStart);
+        timingSent = true;
+      }
+    }
+    if (!paintObserver && !lcpSent && window.PerformanceObserver) {
+      try {
+        paintObserver = new window.PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) largestPaint = Math.max(largestPaint, entry.startTime);
+        });
+        paintObserver.observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch {
+        paintObserver = null;
+      }
+    }
+  }
+
+  function finishPerformance() {
+    if (consent !== 'allow' || lcpSent || !paintObserver) return;
+    for (const entry of paintObserver.takeRecords()) largestPaint = Math.max(largestPaint, entry.startTime);
+    if (largestPaint > 0) {
+      sendPerformance('lcp', largestPaint);
+      lcpSent = true;
+    }
+    paintObserver.disconnect();
+    paintObserver = null;
+  }
   function send(event, budget = 'none') {
     if (consent !== 'allow') return;
     visit ??= getVisit();
@@ -208,7 +254,11 @@
         send('page_view');
         viewSent = true;
       }
+      startPerformance();
     } else {
+      paintObserver?.disconnect();
+      paintObserver = null;
+      largestPaint = 0;
       visit = null;
       if (consent === 'decline') save('sessionStorage', visitKey, null);
     }
@@ -243,7 +293,13 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) applyChoice(read('localStorage', consentKey));
   });
-  applyChoice(read('localStorage', consentKey));
+  window.addEventListener('pagehide', finishPerformance);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') finishPerformance();
+    else if (consent === 'allow') startPerformance();
+  });
+  const savedConsent = read('localStorage', consentKey);
+  applyChoice(savedConsent || (read('localStorage', previousConsentKey) === 'decline' ? 'decline' : null));
 
   document.addEventListener('click', (event) => {
     if (consent !== 'allow' || event.defaultPrevented) return;
