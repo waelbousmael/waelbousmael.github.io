@@ -133,6 +133,8 @@ const site = {
     spotlightProject: 'khamis-mushait-villa',
     heroImage: {
       src: '/assets/projects/khamis-mushait-villa/gallery-02.webp', w: 1600, h: 900,
+      mobileSource: '/assets/projects/khamis-mushait-villa/gallery-02.webp',
+      mobileSrcset: '/assets/projects/khamis-mushait-villa/home-mobile-390w.webp 390w, /assets/projects/khamis-mushait-villa/home-mobile-700w.webp 700w',
       alt: {
         ar: 'تصوّر ليلي لفيلا خميس مشيط من البوابة الخشبية، مع إنارة لحافة السقف والدرج المنحني أمام الشرفة',
         en: 'Night rendering of Khamis Mushait Villa through the timber gate, with a lit roof edge above the curved stair and terrace'

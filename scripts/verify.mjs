@@ -1655,7 +1655,9 @@ for (const { relativePath, page } of generatedHtml) {
   const stylesheets = elements(page, { tag: 'link' })
     .filter((link) => hasAttribute(link, 'rel') && attribute(link, 'rel', `${label} link relation`) === 'stylesheet')
     .map((link) => attribute(link, 'href', `${label} stylesheet must have href`));
-  assert.deepEqual(stylesheets.sort(), [site.fonts[expectedLang], versionedAssetUrl('/assets/css/site.css')].sort(), `${label} must load only its configured fonts and the protected stylesheet with a current deterministic content hash`);
+  assert.deepEqual(stylesheets.sort(), [site.fonts[expectedLang], site.fonts[expectedLang], versionedAssetUrl('/assets/css/site.css')].sort(), `${label} must retain its font stylesheet, no-JavaScript fallback and protected stylesheet`);
+  has(page, `<link href="${site.fonts[expectedLang]}" rel="stylesheet" media="print" onload="this.media='all'" />`, `${label} font stylesheet must not block the initial render`);
+  has(page, `<noscript><link href="${site.fonts[expectedLang]}" rel="stylesheet" /></noscript>`, `${label} must retain its font fallback without JavaScript`);
 
   const scripts = elements(page, { tag: 'script' });
   for (const script of scripts) {

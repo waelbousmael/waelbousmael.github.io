@@ -126,7 +126,8 @@ function head({ lang, title, desc, logicalPath, ogMedia = site.ogImageMedia, ogT
   <meta name="twitter:image:alt" content="${esc(imageAlt)}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="${site.fonts[lang]}" rel="stylesheet" />
+  <link href="${site.fonts[lang]}" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="${site.fonts[lang]}" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="${assetUrl('/assets/css/site.css')}" />${ld}
 </head>`;
 }
@@ -475,7 +476,10 @@ ${header(lang, null)}
 <main id="main">
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero-media">
-      ${img(h.heroImage, lang, { eager: true, sizes: '(max-width: 600px) max(100vw, min(133.34svh, 227.56vw)), 100vw' })}
+      <picture>
+        ${h.heroImage.mobileSrcset && h.heroImage.src === h.heroImage.mobileSource ? `<source media="(max-width: 600px) and (max-aspect-ratio: 3/4)" srcset="${esc(h.heroImage.mobileSrcset)}" sizes="100vw" />` : ''}
+        ${img(h.heroImage, lang, { eager: true, sizes: '(max-width: 600px) max(100vw, min(133.34svh, 227.56vw)), 100vw' })}
+      </picture>
       <div class="hero-actions">
         <a class="btn hero-action-primary" href="https://wa.me/${site.whatsappNumber}" target="_blank" rel="noopener" aria-label="${esc(t(h.ctaWhatsapp, lang))} · ${esc(t(site.footer.whatsappLabel, lang))}">${esc(t(h.ctaWhatsapp, lang))}<span aria-hidden="true">↗</span></a>
         <a class="btn hero-action-secondary" href="${langPath(lang, '/contact/')}#leadForm">${esc(t(h.ctaForm, lang))}</a>
