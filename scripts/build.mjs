@@ -1003,9 +1003,10 @@ ${footer(lang)}
 function exampleImages(example) {
   const project = projects.find((p) => p.slug === example.project && !p.placeholder);
   if (!project) throw new Error(`Unknown studio project: ${example.project}`);
+  const media = [project.cover, ...project.gallery];
   return example.images.map((filename) => {
-    const image = project.gallery.find((entry) => path.posix.basename(entry.src) === filename);
-    if (!image) throw new Error(`Missing gallery image: ${project.slug}/${filename}`);
+    const image = media.find((entry) => path.posix.basename(entry.src) === filename);
+    if (!image) throw new Error(`Missing project image: ${project.slug}/${filename}`);
     return image;
   });
 }
@@ -1013,7 +1014,7 @@ function exampleImages(example) {
 function renderLandingSection(section, lang) {
   const example = section.example;
   const heading = `<h2 class="display">${esc(t(section.heading, lang))}</h2>`;
-  const link = section.serviceLink;
+  const link = section.relatedLink;
   const paragraph = `<p>${esc(t(section.body, lang))}</p>`;
   const body = link ? `<div class="flow">
           ${paragraph}
@@ -1186,7 +1187,8 @@ ${header(lang, 'journal')}
       <figure class="project-cover">
         ${img(image, lang, { sizes: '(min-width: 760px) 700px, 94vw' })}
         <figcaption>
-          ${esc(t(a.projectCaption, lang))}
+          ${esc(t(a.projectCaption, lang))}${a.originalImageLabel ? `
+          <a class="text-link" href="${image.src}">${esc(t(a.originalImageLabel, lang))}</a>` : ''}
           <a class="text-link" href="${langPath(lang, `/work/${project.slug}/`)}">${esc(t(project.title, lang))} <span aria-hidden="true">${arrow(lang)}</span></a>
         </figcaption>
       </figure>
@@ -1241,7 +1243,7 @@ function renderSitemap() {
   }
   for (const landing of [...site.landings, ...site.berlin.landings]) {
     const examples = landing.sections.flatMap((section) => section.example ? exampleImages(section.example) : []);
-    const sources = [landing.image, ...examples].map((image) => image?.src).filter((src) => studioImages.has(src));
+    const sources = [landing.image, ...examples].map((image) => image?.src);
     imagesByPage.set(`/${landing.slug}/`, sources);
   }
   for (const article of site.journal) {
@@ -1250,9 +1252,16 @@ function renderSitemap() {
   const entries = [];
   for (const [p, alternates] of routes) {
     if (site.berlin.legal.some((entry) => `/${entry.slug}/` === p && entry.draft)) continue;
-    const imageTags = [...new Set(imagesByPage.get(p))].map((src) =>
-      `\n    <image:image><image:loc>${esc(site.domain + src)}</image:loc></image:image>`).join('');
     for (const lang of Object.keys(alternates)) {
+      let sources = imagesByPage.get(p) ?? [];
+      if (p === '/' || p === '/work/') {
+        const portfolio = projectsFor(lang);
+        const displayed = p === '/' ? portfolio.filter((project) => project.featured).slice(0, 3) : portfolio;
+        sources = displayed.filter((project) => !project.placeholder).map((project) => project.cover.src);
+        if (p === '/') sources.unshift(site.home.heroImage.src);
+      }
+      const imageTags = [...new Set(sources)].filter((src) => studioImages.has(src)).map((src) =>
+        `\n    <image:image><image:loc>${esc(site.domain + src)}</image:loc></image:image>`).join('');
       entries.push(`  <url>
     <loc>${absUrl(lang, p)}</loc>
     ${Object.entries(alternates).map(([code, url]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${site.domain}${url}"/>`).join('\n    ')}

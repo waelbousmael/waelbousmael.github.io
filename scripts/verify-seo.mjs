@@ -15,7 +15,7 @@ const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 const pages = new Map(sitemapPaths.map((url) => [url, page(url)]));
 
-test('image sitemap lists original studio images shown on project, service and guide pages', () => {
+test('image sitemap lists original studio images on home, portfolio, project, service and guide pages', () => {
   assert.match(sitemap, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
   const { projects } = JSON.parse(fs.readFileSync(path.join(root, 'data/projects.json'), 'utf8'));
   const { routes } = createRoutes(site, projects);
@@ -29,6 +29,15 @@ test('image sitemap lists original studio images shown on project, service and g
       assert.ok(originals.length > 0, `${url}: expected published project images`);
       assert.ok(originals.every((src) => !/-\d+w\.webp$/.test(src)), `${url}: expected original image paths`);
       for (const src of originals) studioSources.add(src);
+      expected.set(url, [...new Set(originals)].map((src) => site.domain + src).sort());
+    }
+  }
+  for (const hub of ['/', '/work/']) {
+    for (const url of Object.values(routes.get(hub))) {
+      const main = pages.get(url).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+      const originals = [...main.matchAll(/<img\b[^>]*>/g)]
+        .map(([tag]) => attributes(tag).src)
+        .filter((src) => studioSources.has(src));
       expected.set(url, [...new Set(originals)].map((src) => site.domain + src).sort());
     }
   }

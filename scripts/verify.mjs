@@ -700,11 +700,11 @@ const assertLandingPage = (page, landing, lang, prefix, label) => {
     const paragraph = elements(sections[index].inner, { tag: 'p' })[0];
     assert.ok(paragraph, `${label} content row ${index + 1} must retain its paragraph`);
     assert.equal(paragraph.inner.trim(), htmlEscape(section.body[lang]), `${label} content row ${index + 1} must retain its body text`);
-    if (section.serviceLink) {
+    if (section.relatedLink) {
       const link = elements(sections[index].inner, { tag: 'a' })
-        .find((entry) => entry.inner.trim() === htmlEscape(section.serviceLink.label[lang]));
-      assert.ok(link, `${label} content row ${index + 1} must show its localized service link`);
-      assert.equal(attribute(link, 'href'), prefix + section.serviceLink.path);
+        .find((entry) => entry.inner.trim() === htmlEscape(section.relatedLink.label[lang]));
+      assert.ok(link, `${label} content row ${index + 1} must show its localized related link`);
+      assert.equal(attribute(link, 'href'), prefix + section.relatedLink.path);
     }
   });
   landing.faq.forEach((item) => {

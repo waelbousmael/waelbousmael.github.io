@@ -105,8 +105,8 @@ const site = {
     ],
     serviceThemes: [
       {
-        title: { ar: 'تصميم فيلا خاصة في جدة', en: 'Private villa design in Jeddah' },
-        text: { ar: 'من قراءة الأرض والاحتياجات إلى فكرة معمارية بهوية واضحة.', en: 'From reading the plot and brief to an architectural idea with a clear identity.' },
+        title: { ar: 'تصميم الفلل في جدة من الداخل والخارج', en: 'Villa design in Jeddah, inside and out' },
+        text: { ar: 'شاهد كيف يجمع تصميم فيلا في أبحر بين خصوصية الواجهة وإطلالة الصالة على الفناء.', en: 'See how a villa in Obhur balances privacy at the street with a living room that opens to the courtyard.' },
         href: '/villa-design-jeddah/'
       },
       {
@@ -477,10 +477,10 @@ const site = {
         ar: 'من دراسة أرضك وتحديد احتياجات العائلة والضيافة إلى توزيع الغرف ومخططات التنفيذ.',
         en: 'Plan a home around your plot, family routine and guests, from the first layout to construction drawings.'
       },
-      seoTitle: { ar: 'تصميم الفلل في جدة من الداخل والخارج | WB Studio', en: 'Villa Design in Jeddah – Interiors and Facades | WB Studio' },
+      seoTitle: { ar: 'تصميم داخلي وخارجي للفلل في جدة | WB Studio', en: 'Villa Design in Jeddah – Interiors and Facades | WB Studio' },
       seoDesc: {
-        ar: 'تصميم معماري للفلل في جدة يربط توزيع الغرف والضيافة بالواجهة والفناء. شاهد كيف عالج تصميم فيلا المنتشري الضوء والخصوصية، وابدأ بمكالمة مجانية مع وائل بو سماعيل.',
-        en: 'Plan your villa’s interiors, facade and outdoor spaces together. See how the Montashiri Villa design in Obhur balances daylight and privacy. Start with a free call.'
+        ar: 'قارن واجهة فيلا المنتشري في أبحر بصالتها المطلة على الفناء، وتعرّف إلى المخططات والتفاصيل التي يمكنك الاتفاق عليها مع المعماري وائل بو سماعيل.',
+        en: 'Compare an Obhur villa’s street facade with its courtyard-facing living room, then see how to define your villa’s drawings and interior design scope with Wael Bousmael.'
       },
       eyebrow: { ar: 'تصميم الفلل الخاصة — جدة', en: 'Private villa design — Jeddah' },
       h1: { ar: 'تصميم الفلل في جدة من الداخل والخارج', en: 'Villa design in Jeddah, inside and out' },
@@ -491,7 +491,7 @@ const site = {
       sections: [
         {
           heading: { ar: 'مداخل العائلة والضيوف', en: 'Family and guest entrances' },
-          serviceLink: {
+          relatedLink: {
             path: '/luxury-villa-design-jeddah/',
             label: { ar: 'شاهد كيف تتوزّع مساحات العائلة والضيافة في تصميم فيلا فاخرة بأبحر.', en: 'See how a luxury villa in Obhur makes room for family and guests.' }
           },
@@ -501,15 +501,15 @@ const site = {
           }
         },
         {
-          heading: { ar: 'كيف يرتبط التصميم الداخلي بواجهة الفيلا؟', en: 'How the interior plan shapes the facade' },
+          heading: { ar: 'فيلا المنتشري في أبحر من الشارع والفناء', en: 'Montashiri Villa from the street and the courtyard' },
           example: {
             project: 'montashiri-villa',
-            images: ['gallery-01.webp'],
-            link: { ar: 'شاهد كيف يجمع تصميم فيلا المنتشري بين الخصوصية والضوء', en: 'See how the Montashiri Villa design balances privacy and daylight' }
+            images: ['cover.webp', 'gallery-01.webp'],
+            link: { ar: 'استكشف تصميم فيلا المنتشري في أبحر', en: 'Explore the Montashiri Villa design in Obhur' }
           },
           body: {
-            ar: 'نحدّد موضع النافذة من داخل الغرفة أولاً. ما الذي تراه العائلة من جلستها، ومن يستطيع أن يراها من الشارع؟ في تصميم فيلا المنتشري بأبحر، تطلّ غرفة المعيشة المزدوجة الارتفاع على فناء مزروع من خلال واجهة زجاجية واسعة. أمّا جهة الشارع، فتحدّد الجدران الحجرية والسواتر الخشبية ما ينكشف من البيت للمارة.',
-            en: 'We start each window from inside the room. What will you see from the sofa, and what can someone see from the street? In the Montashiri Villa design in Obhur, the double-height living room looks through broad glazing into a planted courtyard. Facing the street, stone walls and timber screens limit views into the house.'
+            ar: 'في تصوّري فيلا المنتشري، تحدّ الشرائح الأفقية بين دعامات سور الحديقة من انكشاف الطابق الأرضي من جهة الشارع. وفي الجهة الداخلية، تطلّ صالة العائلة بارتفاع طابقين على فناء مزروع عبر واجهة زجاجية واسعة. عند مراجعة تصميم فيلتك، قارن موضع الفتحة على الواجهة بمكان الجلوس على المخطط لتعرف ما تراه العائلة وما يظهر للمارة.',
+            en: 'In these two views of the proposed Montashiri Villa, horizontal screens between the garden-wall piers limit street views into the ground floor. On the courtyard side, broad glazing opens the double-height family room to planting. When reviewing your own villa, compare each opening on the elevation with the seating it serves on the floor plan to see what the family and passers-by can each see.'
           }
         },
         {
@@ -517,6 +517,17 @@ const site = {
           body: {
             ar: 'نراجع معك توزيع الغرف والفتحات وعلاقتها بالفناء. في تصميم فيلا خميس مشيط، يربط درج خارجي بين الجلسة المظللة والشرفة لتتنقل العائلة بين المستويين من الفناء. نختبر معك مثل هذه القرارات في التصوّر، ونراجع ما يستحق مساحة أو تفاصيل أكثر بحسب أولوياتك وميزانيتك قبل الاتفاق على المخططات وأتعابها.',
             en: 'We review room layouts, windows and access to the courtyard. In the Khamis Mushait Villa design, an outdoor stair connects the sheltered terrace and balcony so the family can move between levels from the courtyard. We review choices like these with you at concept stage and decide where extra space or detail is worth it for your family and budget before agreeing on the drawings and fee.'
+          }
+        },
+        {
+          heading: { ar: 'ما الذي يشمله عرض التصميم الداخلي والخارجي؟', en: 'What to agree on in an interior and exterior design proposal' },
+          body: {
+            ar: 'حدّد في العرض المخططات والواجهات والمقاطع التي ستراجعها، واذكر الغرف التي تريد تطويرها من الداخل بالاسم. مثلاً، قد تحتاج إلى توزيع الأثاث والإضاءة في المجلس، وتفاصيل الفتحات والتظليل في التراس. بعد التصوّر المبدئي المجاني، نتّفق على هذه البنود والأتعاب قبل بدء العمل المدفوع.',
+            en: 'List the plans, elevations and sections you expect to review, then name the rooms you want to develop in detail. You might need furniture and lighting layouts for the majlis, for example, and details for the terrace openings and shade. We agree on the deliverables and fees after the free preliminary concept, before paid work begins.'
+          },
+          relatedLink: {
+            path: '/journal/concept-design-vs-execution-drawings/',
+            label: { ar: 'تعرّف إلى المخططات التي يحتاجها المقاول لتسعير العمل', en: 'See which drawings a contractor needs to price the work' }
           }
         }
       ],
@@ -1178,44 +1189,51 @@ const site = {
     },
     {
       slug: 'concept-design-vs-execution-drawings',
-      imageProject: 'khamis-mushait-villa',
+      imageProject: 'private-villa-renovation-chouf',
+      imageFile: 'gallery-03.webp',
+      originalImageLabel: { ar: 'افتح المخطط بالحجم الكامل', en: 'Open the full-size drawing' },
       projectCaption: {
-        ar: 'يوضّح هذا التصوّر شكل الشرفة والمدخل المقترحين. أمّا أبعادهما وتفاصيل بنائهما فتحدّدها مخططات التنفيذ.',
-        en: 'This rendering shows the proposed balcony and entrance. Execution drawings specify their dimensions and how to build them.'
+        ar: 'مخطط من حزمة التنفيذ المكتملة لتجديد فيلا الشوف في لبنان. في أعلى الرسم، تحلّ مساحة الإفطار المقترحة محلّ المرآب بجوار المطبخ. الأحمر يبيّن الأعمال الجديدة. في صفحة المشروع يمكنك مقارنته بمخططات الوضع القائم والهدم والفرش.',
+        en: 'A ground-floor drawing from the completed renovation plans for a villa in Chouf, Lebanon. At the top, the proposed breakfast area takes the place of the garage beside the kitchen. Red marks new work. The project page shows the existing, demolition and furnished plans for comparison.'
       },
       date: '2026-04-10',
-      updated: '2026-11-21',
-      title: { ar: 'التصور المبدئي مقابل مخططات التنفيذ: الفرق — WB Studio', en: 'Concept Design vs. Execution Drawings: The Difference — WB Studio' },
+      updated: '2026-12-11',
+      title: { ar: 'مخططات تنفيذ الفيلا | ماذا يحتاج المقاول للتسعير؟ — WB Studio', en: 'Villa Concept vs. Construction Drawings | WB Studio' },
       desc: {
-        ar: 'ما الفرق بين التصور المعماري ومخططات التنفيذ (IFC)، ولماذا تحتاج الاثنين لبناء فيلا ناجحة في جدة.',
-        en: 'The difference between architectural concept and execution (IFC) drawings, and why you need both to build a successful villa in Jeddah.'
+        ar: 'تعرّف على الفرق بين التصوّر المبدئي ومخططات تنفيذ الفيلا، واقرأ مخططاً من مشروع تجديد. جهّز الرسومات وبنود التشطيب اللازمة لمقارنة عرضَي مقاولين.',
+        en: 'See how a villa concept becomes a dimensioned construction drawing. Use an actual renovation plan and a short checklist to compare two contractors’ quotes.'
       },
-      h1: { ar: 'التصور المبدئي مقابل مخططات التنفيذ', en: 'Concept design vs. execution drawings' },
+      h1: { ar: 'من التصوّر المبدئي إلى مخططات تنفيذ الفيلا', en: 'From villa concept to construction drawings' },
       intro: {
-        ar: 'كثير من المشاكل في الموقع تبدأ من خلط هاتين المرحلتين. فهم الفرق يحميك من التأخير والتكاليف الإضافية.',
-        en: 'Many problems on site begin with confusing these two stages. Understanding the difference protects you from delays and extra costs.'
+        ar: 'في التصوّر المبدئي تقرّر أين تقع الغرفة وكيف تستخدمها. وعندما تطلب تسعيراً، يحتاج المقاول إلى معرفة أبعادها والمواد المطلوبة وما يدخل في نطاق عمله. قبل إرسال مخططات فيلتك، راجع مع المعماري ما حُسم وما يحتاج إلى تفصيل.',
+        en: 'At concept stage you decide where a room belongs and how you will use it. To price the room, a contractor needs dimensions, material choices and a clear list of the work involved. Before sharing your villa drawings, ask your architect which decisions are settled and which still need detailing.'
       },
       sections: [
         {
-          heading: { ar: 'التصور المعماري', en: 'The architectural concept' },
+          heading: { ar: 'ماذا تقرّر في التصوّر الأول؟', en: 'Which decisions belong in the first concept?' },
           body: {
-            ar: 'يحدّد الفكرة والكتل والفراغات والأجواء — الرؤية. يجيب عن «كيف ستبدو الفيلا وكيف نعيش فيها».',
-            en: 'Defines the idea, massing, spaces and atmosphere — the vision. It answers “how will the villa look and how will we live in it.”'
+            ar: 'تتبّع يوماً عادياً على المخطط المقترح. إذا كانت العائلة تتناول الإفطار في المطبخ، فأين تتّسع الطاولة، وكيف يصل إليها الأبناء من الدرج؟ هذه مرحلة تجربة توزيع آخر أو تعديل موقع الباب. بعد اختيار التوزيع، يمكن للمعماري تطوير الأبعاد والتفاصيل التي يحتاجها ذلك الخيار.',
+            en: 'Trace an ordinary day on the proposed plan. If the family eats breakfast in the kitchen, where will the table go and how will the children get there from the stairs? This is a good time to try another layout or move a doorway. Once you choose a layout, your architect can develop the dimensions and details it requires.'
           }
         },
         {
-          heading: { ar: 'مخططات التنفيذ', en: 'Execution drawings' },
+          heading: { ar: 'كيف تقرأ مخططاً من حزمة التنفيذ؟', en: 'How do you read a construction drawing?' },
           body: {
-            ar: 'تترجم الرؤية إلى تفاصيل دقيقة وأبعاد ومواصفات ومخططات منسّقة بين التخصصات — ما يبني منه المقاول فعلاً.',
-            en: 'Translate the vision into precise details, dimensions, specifications and coordinated multi-discipline drawings — what the contractor actually builds from.'
+            ar: 'في مخطط فيلا الشوف أدناه، ابحث عن مساحة الإفطار أعلى الرسم. يظهر عرضها بين الجدارين، وتحدّد الخطوط الحمراء ما سيُبنى. على مخطط الفرش للطابق نفسه ترى أين تقع الطاولة بالنسبة إلى جزيرة المطبخ. أمّا إذا كان سؤالك عن فرق الارتفاع بين أرضيتين، فاطلب رؤية المقطع الذي يمرّ بهما.',
+            en: 'Find the breakfast area at the top of the Chouf villa drawing below. A dimension gives the width between the walls and red lines mark new work. The furnished plan for the same floor shows the table in relation to the kitchen island. To understand a change in floor level, ask to see the section cut through those spaces.'
           }
         },
         {
-          heading: { ar: 'لماذا تحتاج الاثنين', en: 'Why you need both' },
+          heading: { ar: 'ماذا ترسل عند طلب عرضَي سعر؟', en: 'What should both contractors receive?' },
           body: {
-            ar: 'تصور بلا تنفيذ يبقى حلماً، وتنفيذ بلا تصور قوي يبني بيتاً بلا روح. نقود المشروع عبر المرحلتين بتنسيق BIM كامل.',
-            en: 'A concept without execution stays a dream; execution without a strong concept builds a house without soul. We lead the project through both, with full BIM coordination.'
-          }
+            ar: 'اطلب من المعماري أن يحدّد الرسومات الجاهزة للتسعير، ثم أرسل النسخة نفسها إلى المقاولين. عند استلام العرضين، قارن البنود التالية قبل النظر إلى المجموع.',
+            en: 'Ask your architect to identify the drawings ready for pricing, then give both contractors the same set. Compare these items before comparing the totals.'
+          },
+          items: [
+            { ar: 'مرجع الرسومات. اطلب أن يذكر كل عرض أرقام اللوحات وتاريخ آخر تعديل استند إليه.', en: 'Drawing references. Ask each contractor to list the sheet numbers and revisions used for the quote.' },
+            { ar: 'التشطيبات. إذا لم تختر حجر التراس بعد، حدّد مبلغاً تقديرياً واحداً لتوريده في العرضين واطلب إظهار تكلفة التركيب على حدة.', en: 'Finishes. If you have yet to choose the terrace stone, give both contractors the same supply allowance and ask them to show installation separately.' },
+            { ar: 'نطاق الأعمال. تحقّق مع المعماري من المخططات الإنشائية والكهربائية والميكانيكية المشمولة ومن ينسّقها. اطلب من كل مقاول أن يذكر الأعمال المستثناة أو التي تنتظر رسماً إضافياً.', en: 'Scope. Confirm with the architect which structural, electrical and mechanical drawings are included and who coordinates them. Ask each contractor to identify exclusions and any items awaiting further drawings.' }
+          ]
         }
       ],
       related: ['villa-design-jeddah', 'modern-villa-design-jeddah', 'villa-renovation-design-jeddah']
